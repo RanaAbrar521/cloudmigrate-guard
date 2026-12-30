@@ -1,4 +1,4 @@
-"""Deterministic text, JSON, Markdown and spreadsheet-safe CSV reports."""
+"""Deterministic text, JSON, Markdown, HTML and spreadsheet-safe CSV reports."""
 
 import csv
 import html
@@ -8,6 +8,7 @@ import re
 from typing import Any
 
 from .contracts import SEVERITIES
+from .html_report import render_html
 
 
 def selected_findings(report: dict[str, Any], minimum: str = "info") -> list[dict[str, Any]]:
@@ -41,6 +42,8 @@ def _csv(value: Any) -> str:
 def render(report: dict[str, Any], format: str = "text", minimum: str = "info") -> str:
     """Filter display only; identity scores and summary retain all detections."""
     findings = selected_findings(report, minimum)
+    if format == "html":
+        return render_html(report, findings, minimum)
     if format == "json":
         result = dict(report)
         result["findings"] = findings

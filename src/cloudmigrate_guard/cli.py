@@ -23,7 +23,7 @@ def parser() -> argparse.ArgumentParser:
     scan.add_argument("--baseline", type=Path, help="Earlier logs for optional behavioral analysis")
     scan.add_argument("--config", type=Path)
     scan.add_argument("--no-anomaly", action="store_true")
-    scan.add_argument("--format", choices=("text", "json", "csv", "markdown"), default="text")
+    scan.add_argument("--format", choices=("text", "json", "csv", "markdown", "html"), default="text")
     scan.add_argument(
         "--out", type=Path, help="Create a new report file; existing files are protected"
     )

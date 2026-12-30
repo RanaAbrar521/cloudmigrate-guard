@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-12-30
+
+- Added standalone HTML investigation reports through `scan --format html` and the dashboard's HTML download.
+- Added review summaries, severity counts, identity priorities, finding recommendations, and internal links to minimal event evidence.
+- Kept input completeness, current and baseline issues, model status and full-report scores visible when filtering findings.
+- Added responsive and print-friendly styling with no JavaScript, remote assets or extra runtime dependencies.
+- Escaped data from logs and included a restrictive Content Security Policy in exported HTML.
+- Added regression tests for unsafe markup, evidence filtering, incomplete input, deterministic output and CLI exit behavior, plus an HTML export command in CI.
+- Added an HTML export guide and a generated report from the repository's synthetic sample logs.
+
 ## 1.1.0 - 2026-12-29
 
 First complete, reproducible implementation published in this repository.

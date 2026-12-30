@@ -33,6 +33,7 @@ jobs:
         run: |
           cloudmigrate-guard rules --format json > /tmp/rules.json
           cloudmigrate-guard scan data/sample/current --baseline data/sample/history --config data/sample/settings.yaml --format json --out /tmp/report.json
+          cloudmigrate-guard scan data/sample/current --baseline data/sample/history --config data/sample/settings.yaml --format html --out /tmp/report.html
           python scripts/evaluate.py
       - name: Build distributable package
         run: python -m build

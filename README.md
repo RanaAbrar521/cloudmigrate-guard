@@ -8,7 +8,9 @@ Offline AWS CloudTrail triage for teams reviewing a cloud migration.
 
 CloudMigrate Guard turns saved CloudTrail events into a reviewable set of findings: what happened, which identity was involved, the evidence to inspect, and a suggested next step. It reads local files and makes no AWS API calls.
 
-Version 1.1.0 is the first complete, reproducible implementation in this repository. The earlier upload contained packaging and a project description but no application source. [Historical notes](docs/legacy-readme.md) are preserved; their old benchmark claims are not results of this implementation.
+Version 1.2.0 adds standalone HTML investigation reports. Export a review from the CLI or dashboard, open it locally in a browser, and inspect findings with their linked evidence. See the [HTML report guide](docs/html-reports.md) and [synthetic example](docs/sample-report.html).
+
+Version 1.1.0 was the first complete, reproducible implementation in this repository. The earlier upload contained packaging and a project description but no application source. [Historical notes](docs/legacy-readme.md) are preserved; their old benchmark claims are not results of this implementation.
 
 ## What you can use
 
@@ -20,7 +22,8 @@ Version 1.1.0 is the first complete, reproducible implementation in this reposit
 | Behavioral review | Optional Isolation Forest over identity-hour aggregates, fitted only on an earlier baseline |
 | Identity priorities | Scores from 0 to 100, with contributing reasons and capped repeated-rule weight |
 | Analyst interface | Local Streamlit dashboard with timeline, filters, linked evidence, and downloads |
-| Automation | CLI with text, JSON, CSV and Markdown output, display filters, and failure thresholds |
+| Investigation reports | Standalone HTML with review summaries, identity priorities, findings, linked evidence, and input-quality details |
+| Automation | CLI with text, JSON, CSV, Markdown and HTML output, display filters, and failure thresholds |
 
 Findings describe observed log events. They are review prompts, not proof of compromise or confirmation of a resource's current state. A scan with no findings does not establish that an account is secure.
 
@@ -70,6 +73,11 @@ On Windows, replace `.venv/bin/python` with `.venv\Scripts\python`.
 .venv/bin/python -m cloudmigrate_guard scan /path/to/cloudtrail-logs \
   --format csv --out report.csv --fail-on high
 
+# Open a self-contained investigation report in your browser.
+.venv/bin/python -m cloudmigrate_guard scan data/sample/current \
+  --baseline data/sample/history --config data/sample/settings.yaml \
+  --format html --out report.html
+
 # List the detection catalogue.
 .venv/bin/python -m cloudmigrate_guard rules
 ```
@@ -83,6 +91,8 @@ The installed `cloudmigrate-guard` command exposes the same interface. A lightwe
 | 2 | Invalid configuration, unusable or incomplete input, or an output error |
 
 `--min-severity` filters the displayed findings. It does not change identity scores or hide findings from `--fail-on`. Input errors take precedence over finding thresholds. CSV begins with a summary row that records input completeness; later rows contain findings.
+
+HTML reports include a summary, severity totals, identity priorities, recommendations and linked event evidence. The report opens without a running server or Internet connection. Use browser search to find an identity or rule, and the browser's print command to save a PDF. HTML downloads from the dashboard use the selected minimum severity and include all identities. See [export behavior and sharing considerations](docs/html-reports.md).
 
 ## Configure migration context
 
@@ -102,6 +112,7 @@ Risk scores are an explicit prioritization policy, not model probabilities. Beha
 - [Architecture and scoring boundaries](docs/architecture.md)
 - [Synthetic evaluation and limitations](docs/evaluation.md)
 - [Generated sample report](docs/sample-report.md)
+- [Standalone HTML report and usage guide](docs/html-reports.md)
 - [GitHub Actions runs](https://github.com/RanaAbrar521/cloudmigrate-guard/actions)
 
 The included data uses made-up identities, example account IDs and documentation IP ranges. Synthetic checks exercise expected behavior and known failure cases. They do not establish real-world accuracy, incident coverage, or false-positive rates.
@@ -151,7 +162,7 @@ The container runs as an unprivileged user. The loopback port mapping keeps the 
 
 Muhammad Ibrar · IT infrastructure and cybersecurity research
 
-[GitHub](https://github.com/RanaAbrar521) · [LinkedIn](https://www.linkedin.com/in/muhammad-ibrar-04mh04/) · [Google Scholar](https://scholar.google.com/citations?user=0T4rB38AAAAJ)
+[GitHub](https://github.com/RanaAbrar521) · [Google Scholar](https://scholar.google.com/citations?user=0T4rB38AAAAJ) · [ORCID](https://orcid.org/0009-0001-4236-0069)
 
 This independent project relates to the author's interest in threat detection during cloud migration. It does not reuse or claim the results of the earlier thesis. The implementation was developed with AI assistance and automated review and testing; see the tests and commit history for reproducible evidence.
 

@@ -200,9 +200,9 @@ with findings_tab:
         st.info("No findings match the selected filters.")
     st.subheader("Export review")
     for column, format, mime in zip(
-        st.columns(3),
-        ["json", "csv", "markdown"],
-        ["application/json", "text/csv", "text/markdown"],
+        st.columns(4),
+        ["json", "csv", "markdown", "html"],
+        ["application/json", "text/csv", "text/markdown", "text/html"],
         strict=True,
     ):
         suffix = "md" if format == "markdown" else format

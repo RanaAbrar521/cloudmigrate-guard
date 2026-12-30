@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CloudMigrate Guard investigation report</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #142c3b; --muted: #425c6d; --line: #d5e1e8;
+  --paper: #ffffff; --wash: #f4f7fa; --accent: #006a70;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--wash); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: #005e82; text-underline-offset: .18em; }
+a:focus-visible { outline: 3px solid #b25b00; outline-offset: 4px; }
+.skip-link { position: absolute; left: -10000px; }
+.skip-link:focus { position: static; display: block; padding: 1rem; }
+.page { width: min(1120px, calc(100% - 2.5rem)); margin: 0 auto; }
+header { background: var(--paper); border-top: 6px solid var(--accent); }
+.masthead { padding: 2.4rem 0 1.8rem; }
+.eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3, p { margin: 0 0 .7rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; }
+h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.02em; }
+h3 { font-size: 1.06rem; line-height: 1.45; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.4rem; font-size: .94rem; }
+main { padding: 1.7rem 0 2.5rem; }
+section { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+.muted, .note { color: var(--muted); }
+.note { font-size: .94rem; }
+.status { padding: 1rem 1.2rem; border: 1px solid #a4c5bc; border-left: 5px solid #24715a; background: #f0faf5; border-radius: 7px; margin-bottom: 1.4rem; }
+.status.warning { border-color: #d8b08c; border-left-color: #9c4800; background: #fff7ed; }
+.status p:last-child, .card p:last-child { margin-bottom: 0; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.metric, .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.metric { padding: 1.1rem 1.2rem; }
+.metric-label { color: var(--muted); font-size: .9rem; }
+.metric-value { display: block; font-size: 2rem; font-weight: 700; line-height: 1.3; }
+.severity-counts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.badge { display: inline-block; padding: .16rem .6rem; border-radius: 4px; background: #e8eef3; color: #263f51; font-size: .8rem; font-weight: 700; }
+.badge.critical { background: #f8dfe7; color: #852442; }
+.badge.high { background: #ffeadc; color: #8b370e; }
+.badge.medium { background: #fff2c7; color: #745100; }
+.badge.low { background: #e0f0f8; color: #175b7d; }
+.badge.info { background: #e7eef4; color: #334f63; }
+.card { padding: 1.2rem 1.3rem; margin: 1rem 0; overflow-wrap: anywhere; }
+.finding-heading { display: flex; align-items: flex-start; gap: .7rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.finding-heading .badge { flex-shrink: 0; }
+.finding-heading h3 { flex: 1 1 260px; margin: 0; }
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+caption { text-align: left; padding: .8rem 1rem; color: var(--muted); font-size: .88rem; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+th { background: #edf3f7; font-weight: 600; }
+th[scope="row"] { background: var(--paper); }
+.identity-table th:first-child { width: 40%; }
+.identity-table ul { padding-left: 1.2rem; }
+dl { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); gap: .4rem 1rem; margin: .8rem 0; }
+dt { color: var(--muted); font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+ul { padding-left: 1.4rem; margin: .5rem 0; }
+li + li { margin-top: .3rem; }
+.literal { white-space: pre-wrap; overflow-wrap: anywhere; }
+.evidence-links { padding-left: 1.3rem; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 700px) {
+  .page { width: min(100% - 1.5rem, 1120px); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .metric { padding: .8rem; }
+  .metric-value { font-size: 1.6rem; }
+  .card { padding: 1rem; }
+  dl { grid-template-columns: 1fr; gap: .1rem; }
+  dd { margin-bottom: .55rem; }
+}
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; font-size: 10pt; }
+  .page { width: 100%; }
+  header { border-top-width: 3px; }
+  .masthead { padding: .7rem 0; }
+  main { padding-top: 1rem; }
+  nav, .skip-link { display: none; }
+  h1 { font-size: 25pt; }
+  h2 { font-size: 17pt; break-after: avoid; }
+  h3, dt { break-after: avoid; }
+  .metric-value { font-size: 18pt; }
+  .table-wrap { overflow: visible; }
+  .metric, .status, tr { break-inside: avoid; }
+  .card { border-radius: 0; }
+  a { color: inherit; }
+  th, td { padding: .45rem .6rem; }
+}
+</style></head><body>
+<a class="skip-link" href="#main">Skip to investigation report</a>
+<header><div class="page masthead"><p class="eyebrow">CloudMigrate Guard</p>
+<h1>Investigation report</h1>
+<p class="muted">Offline CloudTrail review. Observed activity, explainable priorities and evidence for your next review step.</p>
+<nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#input-quality">Input quality</a><a href="#identity-priorities">Identity priorities</a><a href="#findings">Findings</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a></nav></div></header>
+<main id="main" class="page">
+<section id="summary"><h2>Review summary</h2>
+<div class="status"><h3>Input complete</h3><p>All supplied records were processed without reported invalid records or skipped files.</p></div>
+<p class="literal">Review period (UTC): 2026-12-08T09:00:00Z to 2026-12-08T16:49:10Z</p>
+<div class="metrics">
+<div class="metric"><span class="metric-label">Events reviewed</span><span class="metric-value">76</span></div>
+<div class="metric"><span class="metric-label">Identities analyzed</span><span class="metric-value">6</span></div>
+<div class="metric"><span class="metric-label">Total findings</span><span class="metric-value">6</span></div>
+<div class="metric"><span class="metric-label">High / critical findings</span><span class="metric-value">4</span></div>
+</div><p class="note">Counts below include all findings, before the display filter.</p>
+<div class="severity-counts">
+<span class="badge critical">critical: 1</span>
+<span class="badge high">high: 3</span>
+<span class="badge medium">medium: 2</span>
+<span class="badge low">low: 0</span>
+<span class="badge info">info: 0</span>
+</div>
+<div class="card"><h3>Behavioral analysis</h3><dl><dt>Status</dt><dd>enabled</dd><dt>Explanation</dt><dd>Trained only on earlier baseline hours and scored current hours separately. Anomaly findings are capped at medium severity.</dd></dl></div></section>
+<section id="input-quality"><h2>Input quality</h2><p class="note">Completeness describes the supplied files. It does not establish that every cloud operation was logged or exported.</p><div class="table-wrap"><table><caption>Current and baseline input</caption><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Files read</th><th scope="col">Events used</th><th scope="col">Duplicates</th><th scope="col">Invalid records</th><th scope="col">Skipped files</th></tr></thead><tbody><tr><th scope="row">Current logs</th><td>Complete</td><td>1</td><td>76</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Earlier baseline</th><td>Complete</td><td>1</td><td>600</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></section>
+<section id="identity-priorities"><h2>Identity priorities</h2><p class="note">Scores use all findings, including findings hidden by the display filter. They are review priorities, not probabilities of an attack.</p><div class="table-wrap"><table class="identity-table"><caption>Priorities and contributing reasons from the complete finding set</caption><thead><tr><th scope="col">Identity</th><th scope="col">Priority</th><th scope="col">Findings</th><th scope="col">Why this priority</th></tr></thead><tbody><tr><th scope="row">arn:aws:iam::111122223333:role/ServiceSync</th><td>80/100<br><span class="badge critical">critical</span></td><td>1</td><td><ul><li class="literal">CMG-001: Trail logging stopped (80 points; critical). StopLogging was recorded without an API error for trail &quot;example-migration-trail&quot;. That trail may no longer deliver new events; other trails and event history are not assessed.</li></ul></td></tr><tr><th scope="row">arn:aws:iam::111122223333:role/NetworkAdmin</th><td>50/100<br><span class="badge high">high</span></td><td>1</td><td><ul><li class="literal">CMG-022: World-wide ingress includes administrative ports (50 points; high). Security group &quot;sg-example000000001&quot; ingress request includes TCP ports 22 from 0.0.0.0/0. Routing, public addresses and other controls must be checked before inferring network reachability.</li></ul></td></tr><tr><th scope="row">arn:aws:iam::111122223333:role/StorageAdmin</th><td>50/100<br><span class="badge high">high</span></td><td>1</td><td><ul><li class="literal">CMG-019: Bucket ACL includes a broad public-group grant (50 points; high). Bucket &quot;example-migration-staging&quot; ACL request specified &quot;public-read&quot;. Block Public Access and Object Ownership may still prevent access; this is not proof of exposure.</li></ul></td></tr><tr><th scope="row">arn:aws:iam::111122223333:root</th><td>50/100<br><span class="badge high">high</span></td><td>1</td><td><ul><li class="literal">CMG-008: Root identity activity (50 points; high). CloudTrail identifies the actor as Root for successful DescribeInstances activity. Root use deserves review even when it is authorized; this event alone does not show compromise.</li></ul></td></tr><tr><th scope="row">arn:aws:iam::111122223333:role/ReportWorker</th><td>25/100<br><span class="badge medium">medium</span></td><td>1</td><td><ul><li class="literal">ANOM-001: Unusual identity activity compared with earlier logs (25 points; medium). During the UTC hour starting 2026-12-08T16:00:00Z, observed 60 API events versus baseline median 8; 12 source addresses versus baseline median 2; 4 regions versus baseline median 1; 8 distinct API names versus baseline median 4. IsolationForest decision score -0.030909; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack.</li></ul></td></tr><tr><th scope="row">arn:aws:iam::111122223333:role/DatabaseMigration</th><td>13/100<br><span class="badge low">low</span></td><td>1</td><td><ul><li class="literal">ANOM-001: Unusual identity activity compared with earlier logs (12.5 points; medium). During the UTC hour starting 2026-12-08T14:00:00Z, observed failed-call fraction 100.0% versus baseline median 0.0%; 1 API events versus baseline median 8; explicit write-call fraction 100.0% versus baseline median 24.0%; 1 distinct API names versus baseline median 4. IsolationForest decision score -0.068586; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack. Half weight for an explicitly configured migration role inside its window.</li></ul></td></tr></tbody></table></div></section>
+<section id="findings"><h2>Findings</h2>
+<p class="note">Showing 6 of 6 findings at info severity or above. The display filter does not change summary counts, identity scores or CLI failure thresholds.</p>
+<article class="card" id="finding-1">
+<div class="finding-heading"><span class="badge critical">critical</span><h3>1. Trail logging stopped</h3></div>
+<dl>
+<dt>Rule</dt><dd>CMG-001</dd>
+<dt>Finding ID</dt><dd>cmg-5780fdfe5b8bb5096877</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ServiceSync</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T10:05:00Z</dd>
+<dt>Detection kind</dt><dd>rule</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">StopLogging was recorded without an API error for trail &quot;example-migration-trail&quot;. That trail may no longer deliver new events; other trails and event history are not assessed.</p>
+<h3>Recommended review</h3><p class="literal">Confirm the change owner and inspect trail status and other audit coverage. Restore required logging through your approved process.</p>
+<p class="note">ATT&amp;CK references: T1685.002</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-1">111122223333:7c632d91-a7ff-5cdd-b2f0-49bca0dc0864</a></li>
+</ul></article>
+<article class="card" id="finding-2">
+<div class="finding-heading"><span class="badge high">high</span><h3>2. Root identity activity</h3></div>
+<dl>
+<dt>Rule</dt><dd>CMG-008</dd>
+<dt>Finding ID</dt><dd>cmg-cb2d803a89d32b22048b</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:root</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T11:05:00Z</dd>
+<dt>Detection kind</dt><dd>rule</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">CloudTrail identifies the actor as Root for successful DescribeInstances activity. Root use deserves review even when it is authorized; this event alone does not show compromise.</p>
+<h3>Recommended review</h3><p class="literal">Confirm whether the task required the root identity and review its authentication and session history. Prefer scoped administrative roles for routine work.</p>
+<p class="note">ATT&amp;CK references: T1078.004</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-2">111122223333:08c5da38-d570-565a-b6d1-760377bb746b</a></li>
+</ul></article>
+<article class="card" id="finding-3">
+<div class="finding-heading"><span class="badge high">high</span><h3>3. Bucket ACL includes a broad public-group grant</h3></div>
+<dl>
+<dt>Rule</dt><dd>CMG-019</dd>
+<dt>Finding ID</dt><dd>cmg-9999bcd9811b555c8583</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/StorageAdmin</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T12:05:00Z</dd>
+<dt>Detection kind</dt><dd>rule</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">Bucket &quot;example-migration-staging&quot; ACL request specified &quot;public-read&quot;. Block Public Access and Object Ownership may still prevent access; this is not proof of exposure.</p>
+<h3>Recommended review</h3><p class="literal">Confirm the bucket purpose and review ACLs, Object Ownership and effective Block Public Access before deciding whether access is unintended.</p>
+<p class="note">ATT&amp;CK references: T1537</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-3">111122223333:5393a373-8a1d-5960-970c-5d15bc5970e9</a></li>
+</ul></article>
+<article class="card" id="finding-4">
+<div class="finding-heading"><span class="badge high">high</span><h3>4. World-wide ingress includes administrative ports</h3></div>
+<dl>
+<dt>Rule</dt><dd>CMG-022</dd>
+<dt>Finding ID</dt><dd>cmg-5a11442013bc0e07f192</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/NetworkAdmin</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T13:05:00Z</dd>
+<dt>Detection kind</dt><dd>rule</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">Security group &quot;sg-example000000001&quot; ingress request includes TCP ports 22 from 0.0.0.0/0. Routing, public addresses and other controls must be checked before inferring network reachability.</p>
+<h3>Recommended review</h3><p class="literal">Review the requested access, public addresses, routes and other network controls. Restrict administrative ingress to approved sources where appropriate.</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-4">111122223333:a12b4020-1b24-57a8-88e8-bfd9f9b06498</a></li>
+</ul></article>
+<article class="card" id="finding-5">
+<div class="finding-heading"><span class="badge medium">medium</span><h3>5. Unusual identity activity compared with earlier logs</h3></div>
+<dl>
+<dt>Rule</dt><dd>ANOM-001</dd>
+<dt>Finding ID</dt><dd>ANOM-001-1dd4bc69da20e7b5</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/DatabaseMigration</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T14:00:00Z</dd>
+<dt>Detection kind</dt><dd>anomaly</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">During the UTC hour starting 2026-12-08T14:00:00Z, observed failed-call fraction 100.0% versus baseline median 0.0%; 1 API events versus baseline median 8; explicit write-call fraction 100.0% versus baseline median 24.0%; 1 distinct API names versus baseline median 4. IsolationForest decision score -0.068586; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack.</p>
+<h3>Recommended review</h3><p class="literal">Compare the listed events with approved migration work, identity ownership, and change records. Review the baseline&#x27;s representativeness before escalation.</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-5">111122223333:9d66a0b6-a402-54e3-8aa0-4ab9475c29df</a></li>
+</ul></article>
+<article class="card" id="finding-6">
+<div class="finding-heading"><span class="badge medium">medium</span><h3>6. Unusual identity activity compared with earlier logs</h3></div>
+<dl>
+<dt>Rule</dt><dd>ANOM-001</dd>
+<dt>Finding ID</dt><dd>ANOM-001-4012d0e490278f01</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:00:00Z</dd>
+<dt>Detection kind</dt><dd>anomaly</dd>
+</dl>
+<h3>Observed evidence</h3><p class="literal">During the UTC hour starting 2026-12-08T16:00:00Z, observed 60 API events versus baseline median 8; 12 source addresses versus baseline median 2; 4 regions versus baseline median 1; 8 distinct API names versus baseline median 4. IsolationForest decision score -0.030909; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack.</p>
+<h3>Recommended review</h3><p class="literal">Compare the listed events with approved migration work, identity ownership, and change records. Review the baseline&#x27;s representativeness before escalation.</p>
+<h3>Linked events</h3><ul class="evidence-links">
+<li><a href="#event-6">111122223333:0ae82c25-8312-5206-adc2-dd00557147f9</a></li>
+<li><a href="#event-7">111122223333:76879db9-5b28-5acd-9fee-dd293b4f44ac</a></li>
+<li><a href="#event-8">111122223333:77f0e745-8432-5d1c-a04b-f93a76150777</a></li>
+<li><a href="#event-9">111122223333:11bdbe88-fff2-5b43-a573-1b5a38e1b26d</a></li>
+<li><a href="#event-10">111122223333:ff720990-a1e3-5340-b850-3fe35d31a655</a></li>
+<li><a href="#event-11">111122223333:6e531d79-cfb6-577b-ae60-87bd031abc56</a></li>
+<li><a href="#event-12">111122223333:d0182e4c-ad11-58d4-896c-e3e246c3c4f1</a></li>
+<li><a href="#event-13">111122223333:0416010c-444d-5ac5-87ed-094e38116e2b</a></li>
+<li><a href="#event-14">111122223333:83c34a83-dbcb-57e7-9f53-a853f0b5d75f</a></li>
+<li><a href="#event-15">111122223333:619474c2-a5d0-5634-a751-3241a49a3a55</a></li>
+<li><a href="#event-16">111122223333:2c0914e4-bbcf-55ea-bc17-dfb813d4505b</a></li>
+<li><a href="#event-17">111122223333:7fcf2008-e6f5-5fcc-81ae-28108f1a627d</a></li>
+<li><a href="#event-18">111122223333:ca7efddd-ba20-5ade-b170-7005eff99a8f</a></li>
+<li><a href="#event-19">111122223333:3b825ce0-5297-58f2-944d-6d1ec244fcf7</a></li>
+<li><a href="#event-20">111122223333:2a5c147b-9a4c-52b4-8fa3-503001f17bd2</a></li>
+<li><a href="#event-21">111122223333:f1e057f8-1265-5fdc-82bf-0f885a98241f</a></li>
+<li><a href="#event-22">111122223333:9e5671e6-e56e-5b9b-b422-97ac650ff76a</a></li>
+<li><a href="#event-23">111122223333:6b5751a6-83ad-5a66-a84f-aad05f917d12</a></li>
+<li><a href="#event-24">111122223333:707615fd-fcec-53b1-89e3-14b943a75bc8</a></li>
+<li><a href="#event-25">111122223333:55b1c267-5b88-53e4-9a6e-cca44ae026d4</a></li>
+<li><a href="#event-26">111122223333:9d0a5f17-a530-5174-8703-feee1f708845</a></li>
+<li><a href="#event-27">111122223333:27aa0eda-8f2d-5597-96a6-2bee5f8ed8da</a></li>
+<li><a href="#event-28">111122223333:d3a191a6-5280-55bf-b4cb-d0923da2bb92</a></li>
+<li><a href="#event-29">111122223333:8836ef4e-0aab-5651-8793-c7ddea18856d</a></li>
+<li><a href="#event-30">111122223333:eae65917-a965-569b-9120-f4438271a9fa</a></li>
+<li><a href="#event-31">111122223333:6f52b162-f431-5c6b-94bf-cd790c624f34</a></li>
+<li><a href="#event-32">111122223333:393b0c55-5bbd-577f-9927-139f87f7990c</a></li>
+<li><a href="#event-33">111122223333:64f09ddb-1ea4-597c-8caf-73084cd61e71</a></li>
+<li><a href="#event-34">111122223333:a663366f-1c01-54c6-9a75-3ac5db2bb19d</a></li>
+<li><a href="#event-35">111122223333:643029b0-38f0-513c-be5b-3b19576655dc</a></li>
+<li><a href="#event-36">111122223333:00e36ef7-c9fb-5681-9c12-c9192bd4ad2b</a></li>
+<li><a href="#event-37">111122223333:70d93c35-4e16-5e9d-a0d6-574e84dc6a21</a></li>
+<li><a href="#event-38">111122223333:3a852d42-8eac-5409-85dc-b279cfa3640c</a></li>
+<li><a href="#event-39">111122223333:14647ba7-95e0-5c7a-b803-6cfa35859d0c</a></li>
+<li><a href="#event-40">111122223333:dcdc151f-b00f-5b5c-93f6-716b66740fe1</a></li>
+<li><a href="#event-41">111122223333:5ff2a287-b262-5d5b-875b-572820dbe08d</a></li>
+<li><a href="#event-42">111122223333:10e8e202-c5ea-5740-864c-9f0c6f76870f</a></li>
+<li><a href="#event-43">111122223333:ceda03c5-f540-54a8-9971-a1f17ac4f864</a></li>
+<li><a href="#event-44">111122223333:09ab8372-24d0-5c8c-a874-ad2122f1808c</a></li>
+<li><a href="#event-45">111122223333:8d83eb0b-777e-5f42-b40c-ff95953cfa20</a></li>
+<li><a href="#event-46">111122223333:51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f</a></li>
+<li><a href="#event-47">111122223333:f5ab2faa-19f9-5495-83f3-675fc88534aa</a></li>
+<li><a href="#event-48">111122223333:43aa7e8f-688e-5517-b7c5-4e27f2ac3eba</a></li>
+<li><a href="#event-49">111122223333:a63b3913-5815-56a9-b382-19b1487ad7f0</a></li>
+<li><a href="#event-50">111122223333:1288a61d-5e0e-5be3-82e0-75331086747c</a></li>
+<li><a href="#event-51">111122223333:df60c17d-4ad8-5d61-b9c7-e787f3b32666</a></li>
+<li><a href="#event-52">111122223333:41fd04a2-295b-53dd-8b6d-ef07c10a46c4</a></li>
+<li><a href="#event-53">111122223333:9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d</a></li>
+<li><a href="#event-54">111122223333:d3ac0364-6a11-57da-af31-9ce7ef6699fc</a></li>
+<li><a href="#event-55">111122223333:51f35b74-0519-5910-aacc-e72463114d84</a></li>
+<li><a href="#event-56">111122223333:4a7d8322-2962-51ba-8deb-0efec12c1764</a></li>
+<li><a href="#event-57">111122223333:8c295160-fdd7-5f3d-974d-d48596ed5bfd</a></li>
+<li><a href="#event-58">111122223333:6effecd7-abd2-5b07-bdd4-5958143fcb6b</a></li>
+<li><a href="#event-59">111122223333:1f95318f-fb9c-535f-965d-6e1ed9845792</a></li>
+<li><a href="#event-60">111122223333:77fc6a8c-2188-519e-b2d3-930fa704043d</a></li>
+<li><a href="#event-61">111122223333:9b1e17ba-806f-5b6c-b255-b8cbb96e6f24</a></li>
+<li><a href="#event-62">111122223333:f5067343-e354-54b4-85bb-5d06e797311d</a></li>
+<li><a href="#event-63">111122223333:5ff16f94-357f-5009-b9a1-6da7735de9e8</a></li>
+<li><a href="#event-64">111122223333:b847b1f6-167f-5fee-8bc2-8a0e21681c73</a></li>
+<li><a href="#event-65">111122223333:161e98ae-a592-50ce-9ce5-3a4c1b92b7a3</a></li>
+</ul></article>
+</section>
+<section id="evidence"><h2>Linked event evidence</h2>
+<p class="note">Only evidence linked to displayed findings is included below. Raw request and response bodies are excluded. Identity names, account IDs and source IPs are still present; handle this report as sensitive operational data.</p>
+<article class="card" id="event-1"><h3>Event 1</h3><dl>
+<dt>Event ID</dt><dd>111122223333:7c632d91-a7ff-5cdd-b2f0-49bca0dc0864</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T10:05:00Z</dd>
+<dt>Event source</dt><dd>cloudtrail.amazonaws.com</dd>
+<dt>Event name</dt><dd>StopLogging</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ServiceSync</dd>
+<dt>Source IP</dt><dd>192.0.2.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-2"><h3>Event 2</h3><dl>
+<dt>Event ID</dt><dd>111122223333:08c5da38-d570-565a-b6d1-760377bb746b</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T11:05:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:root</dd>
+<dt>Source IP</dt><dd>192.0.2.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-3"><h3>Event 3</h3><dl>
+<dt>Event ID</dt><dd>111122223333:5393a373-8a1d-5960-970c-5d15bc5970e9</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T12:05:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>PutBucketAcl</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/StorageAdmin</dd>
+<dt>Source IP</dt><dd>192.0.2.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-4"><h3>Event 4</h3><dl>
+<dt>Event ID</dt><dd>111122223333:a12b4020-1b24-57a8-88e8-bfd9f9b06498</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T13:05:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>AuthorizeSecurityGroupIngress</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/NetworkAdmin</dd>
+<dt>Source IP</dt><dd>192.0.2.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-5"><h3>Event 5</h3><dl>
+<dt>Event ID</dt><dd>111122223333:9d66a0b6-a402-54e3-8aa0-4ab9475c29df</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T14:05:00Z</dd>
+<dt>Event source</dt><dd>cloudtrail.amazonaws.com</dd>
+<dt>Event name</dt><dd>StopLogging</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/DatabaseMigration</dd>
+<dt>Source IP</dt><dd>192.0.2.10</dd>
+<dt>Error code</dt><dd>AccessDenied</dd>
+</dl></article>
+<article class="card" id="event-6"><h3>Event 6</h3><dl>
+<dt>Event ID</dt><dd>111122223333:0ae82c25-8312-5206-adc2-dd00557147f9</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:00:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.1</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-7"><h3>Event 7</h3><dl>
+<dt>Event ID</dt><dd>111122223333:76879db9-5b28-5acd-9fee-dd293b4f44ac</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:00:50Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.2</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-8"><h3>Event 8</h3><dl>
+<dt>Event ID</dt><dd>111122223333:77f0e745-8432-5d1c-a04b-f93a76150777</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:01:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.3</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-9"><h3>Event 9</h3><dl>
+<dt>Event ID</dt><dd>111122223333:11bdbe88-fff2-5b43-a573-1b5a38e1b26d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:02:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.4</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-10"><h3>Event 10</h3><dl>
+<dt>Event ID</dt><dd>111122223333:ff720990-a1e3-5340-b850-3fe35d31a655</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:03:20Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.5</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-11"><h3>Event 11</h3><dl>
+<dt>Event ID</dt><dd>111122223333:6e531d79-cfb6-577b-ae60-87bd031abc56</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:04:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.6</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-12"><h3>Event 12</h3><dl>
+<dt>Event ID</dt><dd>111122223333:d0182e4c-ad11-58d4-896c-e3e246c3c4f1</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:05:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.7</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-13"><h3>Event 13</h3><dl>
+<dt>Event ID</dt><dd>111122223333:0416010c-444d-5ac5-87ed-094e38116e2b</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:05:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.8</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-14"><h3>Event 14</h3><dl>
+<dt>Event ID</dt><dd>111122223333:83c34a83-dbcb-57e7-9f53-a853f0b5d75f</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:06:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.9</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-15"><h3>Event 15</h3><dl>
+<dt>Event ID</dt><dd>111122223333:619474c2-a5d0-5634-a751-3241a49a3a55</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:07:30Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-16"><h3>Event 16</h3><dl>
+<dt>Event ID</dt><dd>111122223333:2c0914e4-bbcf-55ea-bc17-dfb813d4505b</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:08:20Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.11</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-17"><h3>Event 17</h3><dl>
+<dt>Event ID</dt><dd>111122223333:7fcf2008-e6f5-5fcc-81ae-28108f1a627d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:09:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.12</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-18"><h3>Event 18</h3><dl>
+<dt>Event ID</dt><dd>111122223333:ca7efddd-ba20-5ade-b170-7005eff99a8f</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:10:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.1</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-19"><h3>Event 19</h3><dl>
+<dt>Event ID</dt><dd>111122223333:3b825ce0-5297-58f2-944d-6d1ec244fcf7</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:10:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.2</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-20"><h3>Event 20</h3><dl>
+<dt>Event ID</dt><dd>111122223333:2a5c147b-9a4c-52b4-8fa3-503001f17bd2</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:11:40Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.3</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-21"><h3>Event 21</h3><dl>
+<dt>Event ID</dt><dd>111122223333:f1e057f8-1265-5fdc-82bf-0f885a98241f</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:12:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.4</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-22"><h3>Event 22</h3><dl>
+<dt>Event ID</dt><dd>111122223333:9e5671e6-e56e-5b9b-b422-97ac650ff76a</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:13:20Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.5</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-23"><h3>Event 23</h3><dl>
+<dt>Event ID</dt><dd>111122223333:6b5751a6-83ad-5a66-a84f-aad05f917d12</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:14:10Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.6</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-24"><h3>Event 24</h3><dl>
+<dt>Event ID</dt><dd>111122223333:707615fd-fcec-53b1-89e3-14b943a75bc8</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:15:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.7</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-25"><h3>Event 25</h3><dl>
+<dt>Event ID</dt><dd>111122223333:55b1c267-5b88-53e4-9a6e-cca44ae026d4</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:15:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.8</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-26"><h3>Event 26</h3><dl>
+<dt>Event ID</dt><dd>111122223333:9d0a5f17-a530-5174-8703-feee1f708845</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:16:40Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.9</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-27"><h3>Event 27</h3><dl>
+<dt>Event ID</dt><dd>111122223333:27aa0eda-8f2d-5597-96a6-2bee5f8ed8da</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:17:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-28"><h3>Event 28</h3><dl>
+<dt>Event ID</dt><dd>111122223333:d3a191a6-5280-55bf-b4cb-d0923da2bb92</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:18:20Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.11</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-29"><h3>Event 29</h3><dl>
+<dt>Event ID</dt><dd>111122223333:8836ef4e-0aab-5651-8793-c7ddea18856d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:19:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.12</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-30"><h3>Event 30</h3><dl>
+<dt>Event ID</dt><dd>111122223333:eae65917-a965-569b-9120-f4438271a9fa</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:20:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.1</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-31"><h3>Event 31</h3><dl>
+<dt>Event ID</dt><dd>111122223333:6f52b162-f431-5c6b-94bf-cd790c624f34</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:20:50Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.2</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-32"><h3>Event 32</h3><dl>
+<dt>Event ID</dt><dd>111122223333:393b0c55-5bbd-577f-9927-139f87f7990c</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:21:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.3</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-33"><h3>Event 33</h3><dl>
+<dt>Event ID</dt><dd>111122223333:64f09ddb-1ea4-597c-8caf-73084cd61e71</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:22:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.4</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-34"><h3>Event 34</h3><dl>
+<dt>Event ID</dt><dd>111122223333:a663366f-1c01-54c6-9a75-3ac5db2bb19d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:23:20Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.5</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-35"><h3>Event 35</h3><dl>
+<dt>Event ID</dt><dd>111122223333:643029b0-38f0-513c-be5b-3b19576655dc</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:24:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.6</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-36"><h3>Event 36</h3><dl>
+<dt>Event ID</dt><dd>111122223333:00e36ef7-c9fb-5681-9c12-c9192bd4ad2b</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:25:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.7</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-37"><h3>Event 37</h3><dl>
+<dt>Event ID</dt><dd>111122223333:70d93c35-4e16-5e9d-a0d6-574e84dc6a21</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:25:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.8</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-38"><h3>Event 38</h3><dl>
+<dt>Event ID</dt><dd>111122223333:3a852d42-8eac-5409-85dc-b279cfa3640c</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:26:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.9</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-39"><h3>Event 39</h3><dl>
+<dt>Event ID</dt><dd>111122223333:14647ba7-95e0-5c7a-b803-6cfa35859d0c</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:27:30Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-40"><h3>Event 40</h3><dl>
+<dt>Event ID</dt><dd>111122223333:dcdc151f-b00f-5b5c-93f6-716b66740fe1</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:28:20Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.11</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-41"><h3>Event 41</h3><dl>
+<dt>Event ID</dt><dd>111122223333:5ff2a287-b262-5d5b-875b-572820dbe08d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:29:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.12</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-42"><h3>Event 42</h3><dl>
+<dt>Event ID</dt><dd>111122223333:10e8e202-c5ea-5740-864c-9f0c6f76870f</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:30:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.1</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-43"><h3>Event 43</h3><dl>
+<dt>Event ID</dt><dd>111122223333:ceda03c5-f540-54a8-9971-a1f17ac4f864</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:30:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.2</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-44"><h3>Event 44</h3><dl>
+<dt>Event ID</dt><dd>111122223333:09ab8372-24d0-5c8c-a874-ad2122f1808c</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:31:40Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.3</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-45"><h3>Event 45</h3><dl>
+<dt>Event ID</dt><dd>111122223333:8d83eb0b-777e-5f42-b40c-ff95953cfa20</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:32:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.4</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-46"><h3>Event 46</h3><dl>
+<dt>Event ID</dt><dd>111122223333:51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:33:20Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.5</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-47"><h3>Event 47</h3><dl>
+<dt>Event ID</dt><dd>111122223333:f5ab2faa-19f9-5495-83f3-675fc88534aa</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:34:10Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.6</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-48"><h3>Event 48</h3><dl>
+<dt>Event ID</dt><dd>111122223333:43aa7e8f-688e-5517-b7c5-4e27f2ac3eba</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:35:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.7</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-49"><h3>Event 49</h3><dl>
+<dt>Event ID</dt><dd>111122223333:a63b3913-5815-56a9-b382-19b1487ad7f0</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:35:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.8</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-50"><h3>Event 50</h3><dl>
+<dt>Event ID</dt><dd>111122223333:1288a61d-5e0e-5be3-82e0-75331086747c</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:36:40Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.9</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-51"><h3>Event 51</h3><dl>
+<dt>Event ID</dt><dd>111122223333:df60c17d-4ad8-5d61-b9c7-e787f3b32666</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:37:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-52"><h3>Event 52</h3><dl>
+<dt>Event ID</dt><dd>111122223333:41fd04a2-295b-53dd-8b6d-ef07c10a46c4</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:38:20Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.11</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-53"><h3>Event 53</h3><dl>
+<dt>Event ID</dt><dd>111122223333:9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:39:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.12</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-54"><h3>Event 54</h3><dl>
+<dt>Event ID</dt><dd>111122223333:d3ac0364-6a11-57da-af31-9ce7ef6699fc</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:40:00Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.1</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-55"><h3>Event 55</h3><dl>
+<dt>Event ID</dt><dd>111122223333:51f35b74-0519-5910-aacc-e72463114d84</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:40:50Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.2</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-56"><h3>Event 56</h3><dl>
+<dt>Event ID</dt><dd>111122223333:4a7d8322-2962-51ba-8deb-0efec12c1764</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:41:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.3</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-57"><h3>Event 57</h3><dl>
+<dt>Event ID</dt><dd>111122223333:8c295160-fdd7-5f3d-974d-d48596ed5bfd</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:42:30Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.4</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-58"><h3>Event 58</h3><dl>
+<dt>Event ID</dt><dd>111122223333:6effecd7-abd2-5b07-bdd4-5958143fcb6b</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:43:20Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListObjectsV2</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.5</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-59"><h3>Event 59</h3><dl>
+<dt>Event ID</dt><dd>111122223333:1f95318f-fb9c-535f-965d-6e1ed9845792</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:44:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetBucketLocation</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.6</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-60"><h3>Event 60</h3><dl>
+<dt>Event ID</dt><dd>111122223333:77fc6a8c-2188-519e-b2d3-930fa704043d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:45:00Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>GetObject</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.7</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-61"><h3>Event 61</h3><dl>
+<dt>Event ID</dt><dd>111122223333:9b1e17ba-806f-5b6c-b255-b8cbb96e6f24</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:45:50Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>HeadObject</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.8</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-62"><h3>Event 62</h3><dl>
+<dt>Event ID</dt><dd>111122223333:f5067343-e354-54b4-85bb-5d06e797311d</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:46:40Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeInstances</dd>
+<dt>Region</dt><dd>us-east-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.9</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-63"><h3>Event 63</h3><dl>
+<dt>Event ID</dt><dd>111122223333:5ff16f94-357f-5009-b9a1-6da7735de9e8</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:47:30Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeVolumes</dd>
+<dt>Region</dt><dd>us-west-2</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.10</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-64"><h3>Event 64</h3><dl>
+<dt>Event ID</dt><dd>111122223333:b847b1f6-167f-5fee-8bc2-8a0e21681c73</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:48:20Z</dd>
+<dt>Event source</dt><dd>ec2.amazonaws.com</dd>
+<dt>Event name</dt><dd>DescribeSnapshots</dd>
+<dt>Region</dt><dd>eu-west-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.11</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+<article class="card" id="event-65"><h3>Event 65</h3><dl>
+<dt>Event ID</dt><dd>111122223333:161e98ae-a592-50ce-9ce5-3a4c1b92b7a3</dd>
+<dt>Timestamp (UTC)</dt><dd>2026-12-08T16:49:10Z</dd>
+<dt>Event source</dt><dd>s3.amazonaws.com</dd>
+<dt>Event name</dt><dd>ListBuckets</dd>
+<dt>Region</dt><dd>ap-southeast-1</dd>
+<dt>Account ID</dt><dd>111122223333</dd>
+<dt>Identity</dt><dd>arn:aws:iam::111122223333:role/ReportWorker</dd>
+<dt>Source IP</dt><dd>198.51.100.12</dd>
+<dt>Error code</dt><dd>Not recorded</dd>
+</dl></article>
+</section>
+<section id="limits"><h2>Limits and interpretation</h2>
+<ul><li class="literal">A finding is a triage signal, not proof of compromise or a verified current resource state.</li><li class="literal">Scores are analyst-selected priorities, not probabilities of an attack.</li><li class="literal">Only supplied log events are reviewed. Missing event coverage and unlogged activity remain unknown.</li><li class="literal">Raw request and response payloads are excluded from exported evidence; identities and source IPs remain sensitive.</li></ul>
+</section></main>
+<footer><div class="page"><p>CloudMigrate Guard 1.2.0 | Report schema 1.0</p><p>This standalone report needs no network connection. Use browser search to find an identity or event ID, and browser print to save a PDF.</p></div></footer></body></html>
