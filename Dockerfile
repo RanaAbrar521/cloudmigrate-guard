@@ -24,3 +24,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
 # Inside the container the page must listen on every address. Publish the port only on
 # your own computer: docker run --rm -p 127.0.0.1:8501:8501 cloudmigrate-guard
 CMD ["streamlit", "run", "app/dashboard.py", "--server.address=0.0.0.0", "--server.headless=true"]
+

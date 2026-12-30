@@ -1,6 +1,6 @@
 # Historical project description
 
-This is the README from the original uploaded snapshot. Its application source, tests, screenshots and evaluation artifacts were absent from the only branch when reviewed on December 29, 2026. The claims and commands below cannot be reproduced from this repository. Retained for provenance; see the root README for current status.
+This is the README from the original uploaded snapshot. Its application source, tests, screenshots and evaluation artifacts were absent from the only branch when reviewed on December 29, 2026. A new implementation is now documented in the root README. The historical benchmark outputs below have not been reproduced and are not results of that implementation. Retained for provenance.
 
 ---
 
@@ -252,3 +252,4 @@ This project is not connected with or approved by Amazon Web Services, MITRE, In
 [Google Scholar](https://scholar.google.com/citations?user=0T4rB38AAAAJ&hl=en)
 
 Built with help from Claude (AI). I reviewed, tested and extended the code.
+

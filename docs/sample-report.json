@@ -1,0 +1,1171 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "cloudmigrate-guard",
+    "version": "1.1.0"
+  },
+  "input": {
+    "files_read": 1,
+    "records_seen": 76,
+    "events_used": 76,
+    "duplicates": 0,
+    "invalid_records": 0,
+    "skipped_files": 0,
+    "decoded_bytes": 87158,
+    "complete": true,
+    "issues": []
+  },
+  "baseline_input": {
+    "files_read": 1,
+    "records_seen": 600,
+    "events_used": 600,
+    "duplicates": 0,
+    "invalid_records": 0,
+    "skipped_files": 0,
+    "decoded_bytes": 686909,
+    "complete": true,
+    "issues": []
+  },
+  "complete": true,
+  "period": {
+    "start": "2026-12-08T09:00:00Z",
+    "end": "2026-12-08T16:49:10Z"
+  },
+  "rule_count": 34,
+  "anomaly": {
+    "status": "enabled",
+    "enabled": true,
+    "reason": "Trained only on earlier baseline hours and scored current hours separately. Anomaly findings are capped at medium severity.",
+    "model": "IsolationForest",
+    "trained_windows": 72,
+    "scored_windows": 8,
+    "flagged_windows": 2,
+    "feature_names": [
+      "event_count",
+      "distinct_api_calls",
+      "error_fraction",
+      "write_fraction",
+      "distinct_source_ips",
+      "distinct_regions",
+      "unknown_read_only_fraction"
+    ],
+    "score_semantics": "Negative decision scores are unusual under this fitted baseline; they are not attack probabilities.",
+    "baseline_start": "2026-12-01T00:00:00Z",
+    "baseline_end": "2026-12-02T11:24:00Z",
+    "current_start": "2026-12-08T09:00:00Z",
+    "baseline_windows_available": 72,
+    "current_windows_available": 8,
+    "contamination": 0.05,
+    "random_state": 42,
+    "baseline_scope": "Observed account/identity/hour windows, pooled across supplied identities; idle hours are not filled.",
+    "baseline_medians": {
+      "event_count": 8.0,
+      "distinct_api_calls": 4.0,
+      "error_fraction": 0.0,
+      "write_fraction": 0.2403846153846154,
+      "distinct_source_ips": 2.0,
+      "distinct_regions": 1.0,
+      "unknown_read_only_fraction": 0.0
+    },
+    "window_scores": [
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+        "hour": "2026-12-08T09:00:00Z",
+        "decision_score": 0.17874811,
+        "unusual": false,
+        "observed": {
+          "event_count": 10.0,
+          "distinct_api_calls": 4.0,
+          "error_fraction": 0.0,
+          "write_fraction": 0.2,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+        "hour": "2026-12-08T14:00:00Z",
+        "decision_score": -0.06858648,
+        "unusual": true,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 1.0,
+          "write_fraction": 1.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+        "hour": "2026-12-08T15:00:00Z",
+        "decision_score": 0.03932708,
+        "unusual": false,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 0.0,
+          "write_fraction": 0.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/NetworkAdmin",
+        "hour": "2026-12-08T13:00:00Z",
+        "decision_score": 0.02278351,
+        "unusual": false,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 0.0,
+          "write_fraction": 1.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+        "hour": "2026-12-08T16:00:00Z",
+        "decision_score": -0.030909,
+        "unusual": true,
+        "observed": {
+          "event_count": 60.0,
+          "distinct_api_calls": 8.0,
+          "error_fraction": 0.0,
+          "write_fraction": 0.0,
+          "distinct_source_ips": 12.0,
+          "distinct_regions": 4.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/ServiceSync",
+        "hour": "2026-12-08T10:00:00Z",
+        "decision_score": 0.02278351,
+        "unusual": false,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 0.0,
+          "write_fraction": 1.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:role/StorageAdmin",
+        "hour": "2026-12-08T12:00:00Z",
+        "decision_score": 0.02278351,
+        "unusual": false,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 0.0,
+          "write_fraction": 1.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      },
+      {
+        "account_id": "111122223333",
+        "identity": "arn:aws:iam::111122223333:root",
+        "hour": "2026-12-08T11:00:00Z",
+        "decision_score": 0.03932708,
+        "unusual": false,
+        "observed": {
+          "event_count": 1.0,
+          "distinct_api_calls": 1.0,
+          "error_fraction": 0.0,
+          "write_fraction": 0.0,
+          "distinct_source_ips": 1.0,
+          "distinct_regions": 1.0,
+          "unknown_read_only_fraction": 0.0
+        }
+      }
+    ]
+  },
+  "summary": {
+    "findings_total": 6,
+    "findings_by_severity": {
+      "critical": 1,
+      "high": 3,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    },
+    "identities_analyzed": 6,
+    "identities_with_findings": 6
+  },
+  "identities": [
+    {
+      "identity": "arn:aws:iam::111122223333:role/ServiceSync",
+      "score": 80,
+      "severity": "critical",
+      "reasons": [
+        "CMG-001: Trail logging stopped (80 points; critical). StopLogging was recorded without an API error for trail \"example-migration-trail\". That trail may no longer deliver new events; other trails and event history are not assessed."
+      ],
+      "finding_count": 1,
+      "rule_count": 1,
+      "anomaly_count": 0,
+      "migration_discounted_findings": 0
+    },
+    {
+      "identity": "arn:aws:iam::111122223333:role/NetworkAdmin",
+      "score": 50,
+      "severity": "high",
+      "reasons": [
+        "CMG-022: World-wide ingress includes administrative ports (50 points; high). Security group \"sg-example000000001\" ingress request includes TCP ports 22 from 0.0.0.0/0. Routing, public addresses and other controls must be checked before inferring network reachability."
+      ],
+      "finding_count": 1,
+      "rule_count": 1,
+      "anomaly_count": 0,
+      "migration_discounted_findings": 0
+    },
+    {
+      "identity": "arn:aws:iam::111122223333:role/StorageAdmin",
+      "score": 50,
+      "severity": "high",
+      "reasons": [
+        "CMG-019: Bucket ACL includes a broad public-group grant (50 points; high). Bucket \"example-migration-staging\" ACL request specified \"public-read\". Block Public Access and Object Ownership may still prevent access; this is not proof of exposure."
+      ],
+      "finding_count": 1,
+      "rule_count": 1,
+      "anomaly_count": 0,
+      "migration_discounted_findings": 0
+    },
+    {
+      "identity": "arn:aws:iam::111122223333:root",
+      "score": 50,
+      "severity": "high",
+      "reasons": [
+        "CMG-008: Root identity activity (50 points; high). CloudTrail identifies the actor as Root for successful DescribeInstances activity. Root use deserves review even when it is authorized; this event alone does not show compromise."
+      ],
+      "finding_count": 1,
+      "rule_count": 1,
+      "anomaly_count": 0,
+      "migration_discounted_findings": 0
+    },
+    {
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "score": 25,
+      "severity": "medium",
+      "reasons": [
+        "ANOM-001: Unusual identity activity compared with earlier logs (25 points; medium). During the UTC hour starting 2026-12-08T16:00:00Z, observed 60 API events versus baseline median 8; 12 source addresses versus baseline median 2; 4 regions versus baseline median 1; 8 distinct API names versus baseline median 4. IsolationForest decision score -0.030909; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack."
+      ],
+      "finding_count": 1,
+      "rule_count": 0,
+      "anomaly_count": 1,
+      "migration_discounted_findings": 0
+    },
+    {
+      "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+      "score": 13,
+      "severity": "low",
+      "reasons": [
+        "ANOM-001: Unusual identity activity compared with earlier logs (12.5 points; medium). During the UTC hour starting 2026-12-08T14:00:00Z, observed failed-call fraction 100.0% versus baseline median 0.0%; 1 API events versus baseline median 8; explicit write-call fraction 100.0% versus baseline median 24.0%; 1 distinct API names versus baseline median 4. IsolationForest decision score -0.068586; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack. Half weight for an explicitly configured migration role inside its window."
+      ],
+      "finding_count": 1,
+      "rule_count": 0,
+      "anomaly_count": 1,
+      "migration_discounted_findings": 1
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "cmg-5780fdfe5b8bb5096877",
+      "rule_id": "CMG-001",
+      "title": "Trail logging stopped",
+      "severity": "critical",
+      "identity": "arn:aws:iam::111122223333:role/ServiceSync",
+      "timestamp": "2026-12-08T10:05:00Z",
+      "event_ids": [
+        "111122223333:7c632d91-a7ff-5cdd-b2f0-49bca0dc0864"
+      ],
+      "reason": "StopLogging was recorded without an API error for trail \"example-migration-trail\". That trail may no longer deliver new events; other trails and event history are not assessed.",
+      "recommendation": "Confirm the change owner and inspect trail status and other audit coverage. Restore required logging through your approved process.",
+      "techniques": [
+        "T1685.002"
+      ],
+      "kind": "rule"
+    },
+    {
+      "finding_id": "cmg-cb2d803a89d32b22048b",
+      "rule_id": "CMG-008",
+      "title": "Root identity activity",
+      "severity": "high",
+      "identity": "arn:aws:iam::111122223333:root",
+      "timestamp": "2026-12-08T11:05:00Z",
+      "event_ids": [
+        "111122223333:08c5da38-d570-565a-b6d1-760377bb746b"
+      ],
+      "reason": "CloudTrail identifies the actor as Root for successful DescribeInstances activity. Root use deserves review even when it is authorized; this event alone does not show compromise.",
+      "recommendation": "Confirm whether the task required the root identity and review its authentication and session history. Prefer scoped administrative roles for routine work.",
+      "techniques": [
+        "T1078.004"
+      ],
+      "kind": "rule"
+    },
+    {
+      "finding_id": "cmg-9999bcd9811b555c8583",
+      "rule_id": "CMG-019",
+      "title": "Bucket ACL includes a broad public-group grant",
+      "severity": "high",
+      "identity": "arn:aws:iam::111122223333:role/StorageAdmin",
+      "timestamp": "2026-12-08T12:05:00Z",
+      "event_ids": [
+        "111122223333:5393a373-8a1d-5960-970c-5d15bc5970e9"
+      ],
+      "reason": "Bucket \"example-migration-staging\" ACL request specified \"public-read\". Block Public Access and Object Ownership may still prevent access; this is not proof of exposure.",
+      "recommendation": "Confirm the bucket purpose and review ACLs, Object Ownership and effective Block Public Access before deciding whether access is unintended.",
+      "techniques": [
+        "T1537"
+      ],
+      "kind": "rule"
+    },
+    {
+      "finding_id": "cmg-5a11442013bc0e07f192",
+      "rule_id": "CMG-022",
+      "title": "World-wide ingress includes administrative ports",
+      "severity": "high",
+      "identity": "arn:aws:iam::111122223333:role/NetworkAdmin",
+      "timestamp": "2026-12-08T13:05:00Z",
+      "event_ids": [
+        "111122223333:a12b4020-1b24-57a8-88e8-bfd9f9b06498"
+      ],
+      "reason": "Security group \"sg-example000000001\" ingress request includes TCP ports 22 from 0.0.0.0/0. Routing, public addresses and other controls must be checked before inferring network reachability.",
+      "recommendation": "Review the requested access, public addresses, routes and other network controls. Restrict administrative ingress to approved sources where appropriate.",
+      "techniques": [],
+      "kind": "rule"
+    },
+    {
+      "finding_id": "ANOM-001-1dd4bc69da20e7b5",
+      "rule_id": "ANOM-001",
+      "title": "Unusual identity activity compared with earlier logs",
+      "severity": "medium",
+      "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+      "timestamp": "2026-12-08T14:00:00Z",
+      "event_ids": [
+        "111122223333:9d66a0b6-a402-54e3-8aa0-4ab9475c29df"
+      ],
+      "reason": "During the UTC hour starting 2026-12-08T14:00:00Z, observed failed-call fraction 100.0% versus baseline median 0.0%; 1 API events versus baseline median 8; explicit write-call fraction 100.0% versus baseline median 24.0%; 1 distinct API names versus baseline median 4. IsolationForest decision score -0.068586; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack.",
+      "recommendation": "Compare the listed events with approved migration work, identity ownership, and change records. Review the baseline's representativeness before escalation.",
+      "techniques": [],
+      "kind": "anomaly"
+    },
+    {
+      "finding_id": "ANOM-001-4012d0e490278f01",
+      "rule_id": "ANOM-001",
+      "title": "Unusual identity activity compared with earlier logs",
+      "severity": "medium",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "timestamp": "2026-12-08T16:00:00Z",
+      "event_ids": [
+        "111122223333:0ae82c25-8312-5206-adc2-dd00557147f9",
+        "111122223333:76879db9-5b28-5acd-9fee-dd293b4f44ac",
+        "111122223333:77f0e745-8432-5d1c-a04b-f93a76150777",
+        "111122223333:11bdbe88-fff2-5b43-a573-1b5a38e1b26d",
+        "111122223333:ff720990-a1e3-5340-b850-3fe35d31a655",
+        "111122223333:6e531d79-cfb6-577b-ae60-87bd031abc56",
+        "111122223333:d0182e4c-ad11-58d4-896c-e3e246c3c4f1",
+        "111122223333:0416010c-444d-5ac5-87ed-094e38116e2b",
+        "111122223333:83c34a83-dbcb-57e7-9f53-a853f0b5d75f",
+        "111122223333:619474c2-a5d0-5634-a751-3241a49a3a55",
+        "111122223333:2c0914e4-bbcf-55ea-bc17-dfb813d4505b",
+        "111122223333:7fcf2008-e6f5-5fcc-81ae-28108f1a627d",
+        "111122223333:ca7efddd-ba20-5ade-b170-7005eff99a8f",
+        "111122223333:3b825ce0-5297-58f2-944d-6d1ec244fcf7",
+        "111122223333:2a5c147b-9a4c-52b4-8fa3-503001f17bd2",
+        "111122223333:f1e057f8-1265-5fdc-82bf-0f885a98241f",
+        "111122223333:9e5671e6-e56e-5b9b-b422-97ac650ff76a",
+        "111122223333:6b5751a6-83ad-5a66-a84f-aad05f917d12",
+        "111122223333:707615fd-fcec-53b1-89e3-14b943a75bc8",
+        "111122223333:55b1c267-5b88-53e4-9a6e-cca44ae026d4",
+        "111122223333:9d0a5f17-a530-5174-8703-feee1f708845",
+        "111122223333:27aa0eda-8f2d-5597-96a6-2bee5f8ed8da",
+        "111122223333:d3a191a6-5280-55bf-b4cb-d0923da2bb92",
+        "111122223333:8836ef4e-0aab-5651-8793-c7ddea18856d",
+        "111122223333:eae65917-a965-569b-9120-f4438271a9fa",
+        "111122223333:6f52b162-f431-5c6b-94bf-cd790c624f34",
+        "111122223333:393b0c55-5bbd-577f-9927-139f87f7990c",
+        "111122223333:64f09ddb-1ea4-597c-8caf-73084cd61e71",
+        "111122223333:a663366f-1c01-54c6-9a75-3ac5db2bb19d",
+        "111122223333:643029b0-38f0-513c-be5b-3b19576655dc",
+        "111122223333:00e36ef7-c9fb-5681-9c12-c9192bd4ad2b",
+        "111122223333:70d93c35-4e16-5e9d-a0d6-574e84dc6a21",
+        "111122223333:3a852d42-8eac-5409-85dc-b279cfa3640c",
+        "111122223333:14647ba7-95e0-5c7a-b803-6cfa35859d0c",
+        "111122223333:dcdc151f-b00f-5b5c-93f6-716b66740fe1",
+        "111122223333:5ff2a287-b262-5d5b-875b-572820dbe08d",
+        "111122223333:10e8e202-c5ea-5740-864c-9f0c6f76870f",
+        "111122223333:ceda03c5-f540-54a8-9971-a1f17ac4f864",
+        "111122223333:09ab8372-24d0-5c8c-a874-ad2122f1808c",
+        "111122223333:8d83eb0b-777e-5f42-b40c-ff95953cfa20",
+        "111122223333:51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f",
+        "111122223333:f5ab2faa-19f9-5495-83f3-675fc88534aa",
+        "111122223333:43aa7e8f-688e-5517-b7c5-4e27f2ac3eba",
+        "111122223333:a63b3913-5815-56a9-b382-19b1487ad7f0",
+        "111122223333:1288a61d-5e0e-5be3-82e0-75331086747c",
+        "111122223333:df60c17d-4ad8-5d61-b9c7-e787f3b32666",
+        "111122223333:41fd04a2-295b-53dd-8b6d-ef07c10a46c4",
+        "111122223333:9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d",
+        "111122223333:d3ac0364-6a11-57da-af31-9ce7ef6699fc",
+        "111122223333:51f35b74-0519-5910-aacc-e72463114d84",
+        "111122223333:4a7d8322-2962-51ba-8deb-0efec12c1764",
+        "111122223333:8c295160-fdd7-5f3d-974d-d48596ed5bfd",
+        "111122223333:6effecd7-abd2-5b07-bdd4-5958143fcb6b",
+        "111122223333:1f95318f-fb9c-535f-965d-6e1ed9845792",
+        "111122223333:77fc6a8c-2188-519e-b2d3-930fa704043d",
+        "111122223333:9b1e17ba-806f-5b6c-b255-b8cbb96e6f24",
+        "111122223333:f5067343-e354-54b4-85bb-5d06e797311d",
+        "111122223333:5ff16f94-357f-5009-b9a1-6da7735de9e8",
+        "111122223333:b847b1f6-167f-5fee-8bc2-8a0e21681c73",
+        "111122223333:161e98ae-a592-50ce-9ce5-3a4c1b92b7a3"
+      ],
+      "reason": "During the UTC hour starting 2026-12-08T16:00:00Z, observed 60 API events versus baseline median 8; 12 source addresses versus baseline median 2; 4 regions versus baseline median 1; 8 distinct API names versus baseline median 4. IsolationForest decision score -0.030909; reference medians pool all baseline identities. This indicates unusual activity in the supplied logs, not proof or probability of an attack.",
+      "recommendation": "Compare the listed events with approved migration work, identity ownership, and change records. Review the baseline's representativeness before escalation.",
+      "techniques": [],
+      "kind": "anomaly"
+    }
+  ],
+  "evidence": [
+    {
+      "event_id": "111122223333:7c632d91-a7ff-5cdd-b2f0-49bca0dc0864",
+      "timestamp": "2026-12-08T10:05:00Z",
+      "event_source": "cloudtrail.amazonaws.com",
+      "event_name": "StopLogging",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ServiceSync",
+      "source_ip": "192.0.2.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:08c5da38-d570-565a-b6d1-760377bb746b",
+      "timestamp": "2026-12-08T11:05:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:root",
+      "source_ip": "192.0.2.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:5393a373-8a1d-5960-970c-5d15bc5970e9",
+      "timestamp": "2026-12-08T12:05:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "PutBucketAcl",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/StorageAdmin",
+      "source_ip": "192.0.2.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:a12b4020-1b24-57a8-88e8-bfd9f9b06498",
+      "timestamp": "2026-12-08T13:05:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "AuthorizeSecurityGroupIngress",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/NetworkAdmin",
+      "source_ip": "192.0.2.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:9d66a0b6-a402-54e3-8aa0-4ab9475c29df",
+      "timestamp": "2026-12-08T14:05:00Z",
+      "event_source": "cloudtrail.amazonaws.com",
+      "event_name": "StopLogging",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/DatabaseMigration",
+      "source_ip": "192.0.2.10",
+      "error_code": "AccessDenied"
+    },
+    {
+      "event_id": "111122223333:0ae82c25-8312-5206-adc2-dd00557147f9",
+      "timestamp": "2026-12-08T16:00:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.1",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:76879db9-5b28-5acd-9fee-dd293b4f44ac",
+      "timestamp": "2026-12-08T16:00:50Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.2",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:77f0e745-8432-5d1c-a04b-f93a76150777",
+      "timestamp": "2026-12-08T16:01:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.3",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:11bdbe88-fff2-5b43-a573-1b5a38e1b26d",
+      "timestamp": "2026-12-08T16:02:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.4",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:ff720990-a1e3-5340-b850-3fe35d31a655",
+      "timestamp": "2026-12-08T16:03:20Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.5",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:6e531d79-cfb6-577b-ae60-87bd031abc56",
+      "timestamp": "2026-12-08T16:04:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.6",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:d0182e4c-ad11-58d4-896c-e3e246c3c4f1",
+      "timestamp": "2026-12-08T16:05:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.7",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:0416010c-444d-5ac5-87ed-094e38116e2b",
+      "timestamp": "2026-12-08T16:05:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.8",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:83c34a83-dbcb-57e7-9f53-a853f0b5d75f",
+      "timestamp": "2026-12-08T16:06:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.9",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:619474c2-a5d0-5634-a751-3241a49a3a55",
+      "timestamp": "2026-12-08T16:07:30Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:2c0914e4-bbcf-55ea-bc17-dfb813d4505b",
+      "timestamp": "2026-12-08T16:08:20Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.11",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:7fcf2008-e6f5-5fcc-81ae-28108f1a627d",
+      "timestamp": "2026-12-08T16:09:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.12",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:ca7efddd-ba20-5ade-b170-7005eff99a8f",
+      "timestamp": "2026-12-08T16:10:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.1",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:3b825ce0-5297-58f2-944d-6d1ec244fcf7",
+      "timestamp": "2026-12-08T16:10:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.2",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:2a5c147b-9a4c-52b4-8fa3-503001f17bd2",
+      "timestamp": "2026-12-08T16:11:40Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.3",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:f1e057f8-1265-5fdc-82bf-0f885a98241f",
+      "timestamp": "2026-12-08T16:12:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.4",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:9e5671e6-e56e-5b9b-b422-97ac650ff76a",
+      "timestamp": "2026-12-08T16:13:20Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.5",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:6b5751a6-83ad-5a66-a84f-aad05f917d12",
+      "timestamp": "2026-12-08T16:14:10Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.6",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:707615fd-fcec-53b1-89e3-14b943a75bc8",
+      "timestamp": "2026-12-08T16:15:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.7",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:55b1c267-5b88-53e4-9a6e-cca44ae026d4",
+      "timestamp": "2026-12-08T16:15:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.8",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:9d0a5f17-a530-5174-8703-feee1f708845",
+      "timestamp": "2026-12-08T16:16:40Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.9",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:27aa0eda-8f2d-5597-96a6-2bee5f8ed8da",
+      "timestamp": "2026-12-08T16:17:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:d3a191a6-5280-55bf-b4cb-d0923da2bb92",
+      "timestamp": "2026-12-08T16:18:20Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.11",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:8836ef4e-0aab-5651-8793-c7ddea18856d",
+      "timestamp": "2026-12-08T16:19:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.12",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:eae65917-a965-569b-9120-f4438271a9fa",
+      "timestamp": "2026-12-08T16:20:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.1",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:6f52b162-f431-5c6b-94bf-cd790c624f34",
+      "timestamp": "2026-12-08T16:20:50Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.2",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:393b0c55-5bbd-577f-9927-139f87f7990c",
+      "timestamp": "2026-12-08T16:21:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.3",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:64f09ddb-1ea4-597c-8caf-73084cd61e71",
+      "timestamp": "2026-12-08T16:22:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.4",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:a663366f-1c01-54c6-9a75-3ac5db2bb19d",
+      "timestamp": "2026-12-08T16:23:20Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.5",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:643029b0-38f0-513c-be5b-3b19576655dc",
+      "timestamp": "2026-12-08T16:24:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.6",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:00e36ef7-c9fb-5681-9c12-c9192bd4ad2b",
+      "timestamp": "2026-12-08T16:25:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.7",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:70d93c35-4e16-5e9d-a0d6-574e84dc6a21",
+      "timestamp": "2026-12-08T16:25:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.8",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:3a852d42-8eac-5409-85dc-b279cfa3640c",
+      "timestamp": "2026-12-08T16:26:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.9",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:14647ba7-95e0-5c7a-b803-6cfa35859d0c",
+      "timestamp": "2026-12-08T16:27:30Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:dcdc151f-b00f-5b5c-93f6-716b66740fe1",
+      "timestamp": "2026-12-08T16:28:20Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.11",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:5ff2a287-b262-5d5b-875b-572820dbe08d",
+      "timestamp": "2026-12-08T16:29:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.12",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:10e8e202-c5ea-5740-864c-9f0c6f76870f",
+      "timestamp": "2026-12-08T16:30:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.1",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:ceda03c5-f540-54a8-9971-a1f17ac4f864",
+      "timestamp": "2026-12-08T16:30:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.2",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:09ab8372-24d0-5c8c-a874-ad2122f1808c",
+      "timestamp": "2026-12-08T16:31:40Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.3",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:8d83eb0b-777e-5f42-b40c-ff95953cfa20",
+      "timestamp": "2026-12-08T16:32:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.4",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f",
+      "timestamp": "2026-12-08T16:33:20Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.5",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:f5ab2faa-19f9-5495-83f3-675fc88534aa",
+      "timestamp": "2026-12-08T16:34:10Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.6",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:43aa7e8f-688e-5517-b7c5-4e27f2ac3eba",
+      "timestamp": "2026-12-08T16:35:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.7",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:a63b3913-5815-56a9-b382-19b1487ad7f0",
+      "timestamp": "2026-12-08T16:35:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.8",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:1288a61d-5e0e-5be3-82e0-75331086747c",
+      "timestamp": "2026-12-08T16:36:40Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.9",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:df60c17d-4ad8-5d61-b9c7-e787f3b32666",
+      "timestamp": "2026-12-08T16:37:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:41fd04a2-295b-53dd-8b6d-ef07c10a46c4",
+      "timestamp": "2026-12-08T16:38:20Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.11",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d",
+      "timestamp": "2026-12-08T16:39:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.12",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:d3ac0364-6a11-57da-af31-9ce7ef6699fc",
+      "timestamp": "2026-12-08T16:40:00Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.1",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:51f35b74-0519-5910-aacc-e72463114d84",
+      "timestamp": "2026-12-08T16:40:50Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.2",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:4a7d8322-2962-51ba-8deb-0efec12c1764",
+      "timestamp": "2026-12-08T16:41:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.3",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:8c295160-fdd7-5f3d-974d-d48596ed5bfd",
+      "timestamp": "2026-12-08T16:42:30Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.4",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:6effecd7-abd2-5b07-bdd4-5958143fcb6b",
+      "timestamp": "2026-12-08T16:43:20Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListObjectsV2",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.5",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:1f95318f-fb9c-535f-965d-6e1ed9845792",
+      "timestamp": "2026-12-08T16:44:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetBucketLocation",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.6",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:77fc6a8c-2188-519e-b2d3-930fa704043d",
+      "timestamp": "2026-12-08T16:45:00Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "GetObject",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.7",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:9b1e17ba-806f-5b6c-b255-b8cbb96e6f24",
+      "timestamp": "2026-12-08T16:45:50Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "HeadObject",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.8",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:f5067343-e354-54b4-85bb-5d06e797311d",
+      "timestamp": "2026-12-08T16:46:40Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeInstances",
+      "region": "us-east-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.9",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:5ff16f94-357f-5009-b9a1-6da7735de9e8",
+      "timestamp": "2026-12-08T16:47:30Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeVolumes",
+      "region": "us-west-2",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.10",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:b847b1f6-167f-5fee-8bc2-8a0e21681c73",
+      "timestamp": "2026-12-08T16:48:20Z",
+      "event_source": "ec2.amazonaws.com",
+      "event_name": "DescribeSnapshots",
+      "region": "eu-west-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.11",
+      "error_code": null
+    },
+    {
+      "event_id": "111122223333:161e98ae-a592-50ce-9ce5-3a4c1b92b7a3",
+      "timestamp": "2026-12-08T16:49:10Z",
+      "event_source": "s3.amazonaws.com",
+      "event_name": "ListBuckets",
+      "region": "ap-southeast-1",
+      "account_id": "111122223333",
+      "identity": "arn:aws:iam::111122223333:role/ReportWorker",
+      "source_ip": "198.51.100.12",
+      "error_code": null
+    }
+  ],
+  "limitations": [
+    "A finding is a triage signal, not proof of compromise or a verified current resource state.",
+    "Scores are analyst-selected priorities, not probabilities of an attack.",
+    "Only supplied log events are reviewed. Missing event coverage and unlogged activity remain unknown.",
+    "Raw request and response payloads are excluded from exported evidence; identities and source IPs remain sensitive."
+  ],
+  "display_filter": {
+    "minimum_severity": "info",
+    "findings_shown": 6
+  }
+}

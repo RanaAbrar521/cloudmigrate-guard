@@ -1,0 +1,162 @@
+{
+  "fixture_version": "cloudmigrate-guard-synthetic-v1",
+  "synthetic_only": true,
+  "scenarios": [
+    {
+      "case_id": "expected_migration",
+      "account_id": "111122223333",
+      "description": "Read and copy operations by the named migration role inside the configured window.",
+      "event_ids": [
+        "be962827-2d2f-5865-a34d-39ae67cae3f4",
+        "c6b1fbe3-b759-5b79-8286-be4f0d28ffe3",
+        "35a1d48d-6ee9-54de-800e-a4a189fa45bd",
+        "4c5d4cf0-c790-5f8a-bbc5-0a421ebf88b3",
+        "a5dd5fcc-9982-5465-a1f8-56bb302cabae",
+        "68ee1301-eed7-5fb9-b406-9ed8ae628759",
+        "dbf69699-d34e-5f38-bbd8-67c68e031e74",
+        "ed3efc49-1d9f-505d-a365-92c244ff4b81",
+        "ef96da66-a8d0-507c-adda-2715f2209c2b",
+        "9e3592ff-6e86-5598-98d4-95cdc36e01e2"
+      ],
+      "expected_rule_ids": [],
+      "expected_anomaly": false
+    },
+    {
+      "case_id": "logging_stopped",
+      "account_id": "111122223333",
+      "description": "A successful audit-logging change requiring review.",
+      "event_ids": [
+        "7c632d91-a7ff-5cdd-b2f0-49bca0dc0864"
+      ],
+      "expected_rule_ids": [
+        "CMG-001"
+      ],
+      "expected_anomaly": null
+    },
+    {
+      "case_id": "root_activity",
+      "account_id": "111122223333",
+      "description": "A successful read request by the example account's root identity.",
+      "event_ids": [
+        "08c5da38-d570-565a-b6d1-760377bb746b"
+      ],
+      "expected_rule_ids": [
+        "CMG-008"
+      ],
+      "expected_anomaly": null
+    },
+    {
+      "case_id": "public_bucket_acl",
+      "account_id": "111122223333",
+      "description": "A public canned ACL requested on a synthetic bucket.",
+      "event_ids": [
+        "5393a373-8a1d-5960-970c-5d15bc5970e9"
+      ],
+      "expected_rule_ids": [
+        "CMG-019"
+      ],
+      "expected_anomaly": null
+    },
+    {
+      "case_id": "public_ssh_ingress",
+      "account_id": "111122223333",
+      "description": "A synthetic request exposing TCP port 22 to all IPv4 addresses.",
+      "event_ids": [
+        "a12b4020-1b24-57a8-88e8-bfd9f9b06498"
+      ],
+      "expected_rule_ids": [
+        "CMG-022"
+      ],
+      "expected_anomaly": null
+    },
+    {
+      "case_id": "denied_logging_change",
+      "account_id": "111122223333",
+      "description": "A failed change must not be reported as a completed logging change.",
+      "event_ids": [
+        "9d66a0b6-a402-54e3-8aa0-4ab9475c29df"
+      ],
+      "expected_rule_ids": [],
+      "expected_anomaly": null
+    },
+    {
+      "case_id": "benign_read",
+      "account_id": "111122223333",
+      "description": "An ordinary successful read request.",
+      "event_ids": [
+        "ec77fe07-0191-5d65-afb0-2aeafff25314"
+      ],
+      "expected_rule_ids": [],
+      "expected_anomaly": false
+    },
+    {
+      "case_id": "behavioral_outlier",
+      "account_id": "111122223333",
+      "description": "A deliberately unusual read-only hour below the deterministic API-burst threshold.",
+      "event_ids": [
+        "0ae82c25-8312-5206-adc2-dd00557147f9",
+        "76879db9-5b28-5acd-9fee-dd293b4f44ac",
+        "77f0e745-8432-5d1c-a04b-f93a76150777",
+        "11bdbe88-fff2-5b43-a573-1b5a38e1b26d",
+        "ff720990-a1e3-5340-b850-3fe35d31a655",
+        "6e531d79-cfb6-577b-ae60-87bd031abc56",
+        "d0182e4c-ad11-58d4-896c-e3e246c3c4f1",
+        "0416010c-444d-5ac5-87ed-094e38116e2b",
+        "83c34a83-dbcb-57e7-9f53-a853f0b5d75f",
+        "619474c2-a5d0-5634-a751-3241a49a3a55",
+        "2c0914e4-bbcf-55ea-bc17-dfb813d4505b",
+        "7fcf2008-e6f5-5fcc-81ae-28108f1a627d",
+        "ca7efddd-ba20-5ade-b170-7005eff99a8f",
+        "3b825ce0-5297-58f2-944d-6d1ec244fcf7",
+        "2a5c147b-9a4c-52b4-8fa3-503001f17bd2",
+        "f1e057f8-1265-5fdc-82bf-0f885a98241f",
+        "9e5671e6-e56e-5b9b-b422-97ac650ff76a",
+        "6b5751a6-83ad-5a66-a84f-aad05f917d12",
+        "707615fd-fcec-53b1-89e3-14b943a75bc8",
+        "55b1c267-5b88-53e4-9a6e-cca44ae026d4",
+        "9d0a5f17-a530-5174-8703-feee1f708845",
+        "27aa0eda-8f2d-5597-96a6-2bee5f8ed8da",
+        "d3a191a6-5280-55bf-b4cb-d0923da2bb92",
+        "8836ef4e-0aab-5651-8793-c7ddea18856d",
+        "eae65917-a965-569b-9120-f4438271a9fa",
+        "6f52b162-f431-5c6b-94bf-cd790c624f34",
+        "393b0c55-5bbd-577f-9927-139f87f7990c",
+        "64f09ddb-1ea4-597c-8caf-73084cd61e71",
+        "a663366f-1c01-54c6-9a75-3ac5db2bb19d",
+        "643029b0-38f0-513c-be5b-3b19576655dc",
+        "00e36ef7-c9fb-5681-9c12-c9192bd4ad2b",
+        "70d93c35-4e16-5e9d-a0d6-574e84dc6a21",
+        "3a852d42-8eac-5409-85dc-b279cfa3640c",
+        "14647ba7-95e0-5c7a-b803-6cfa35859d0c",
+        "dcdc151f-b00f-5b5c-93f6-716b66740fe1",
+        "5ff2a287-b262-5d5b-875b-572820dbe08d",
+        "10e8e202-c5ea-5740-864c-9f0c6f76870f",
+        "ceda03c5-f540-54a8-9971-a1f17ac4f864",
+        "09ab8372-24d0-5c8c-a874-ad2122f1808c",
+        "8d83eb0b-777e-5f42-b40c-ff95953cfa20",
+        "51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f",
+        "f5ab2faa-19f9-5495-83f3-675fc88534aa",
+        "43aa7e8f-688e-5517-b7c5-4e27f2ac3eba",
+        "a63b3913-5815-56a9-b382-19b1487ad7f0",
+        "1288a61d-5e0e-5be3-82e0-75331086747c",
+        "df60c17d-4ad8-5d61-b9c7-e787f3b32666",
+        "41fd04a2-295b-53dd-8b6d-ef07c10a46c4",
+        "9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d",
+        "d3ac0364-6a11-57da-af31-9ce7ef6699fc",
+        "51f35b74-0519-5910-aacc-e72463114d84",
+        "4a7d8322-2962-51ba-8deb-0efec12c1764",
+        "8c295160-fdd7-5f3d-974d-d48596ed5bfd",
+        "6effecd7-abd2-5b07-bdd4-5958143fcb6b",
+        "1f95318f-fb9c-535f-965d-6e1ed9845792",
+        "77fc6a8c-2188-519e-b2d3-930fa704043d",
+        "9b1e17ba-806f-5b6c-b255-b8cbb96e6f24",
+        "f5067343-e354-54b4-85bb-5d06e797311d",
+        "5ff16f94-357f-5009-b9a1-6da7735de9e8",
+        "b847b1f6-167f-5fee-8bc2-8a0e21681c73",
+        "161e98ae-a592-50ce-9ce5-3a4c1b92b7a3"
+      ],
+      "expected_rule_ids": [],
+      "expected_anomaly": true
+    }
+  ]
+}

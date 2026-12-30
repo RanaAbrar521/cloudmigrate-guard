@@ -1,0 +1,2532 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventID": "be962827-2d2f-5865-a34d-39ae67cae3f4",
+      "eventTime": "2026-12-08T09:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "c6b1fbe3-b759-5b79-8286-be4f0d28ffe3",
+      "eventTime": "2026-12-08T09:04:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "35a1d48d-6ee9-54de-800e-a4a189fa45bd",
+      "eventTime": "2026-12-08T09:08:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "CopyObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "4c5d4cf0-c790-5f8a-bbc5-0a421ebf88b3",
+      "eventTime": "2026-12-08T09:12:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "a5dd5fcc-9982-5465-a1f8-56bb302cabae",
+      "eventTime": "2026-12-08T09:16:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "68ee1301-eed7-5fb9-b406-9ed8ae628759",
+      "eventTime": "2026-12-08T09:20:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "dbf69699-d34e-5f38-bbd8-67c68e031e74",
+      "eventTime": "2026-12-08T09:24:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "CopyObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ed3efc49-1d9f-505d-a365-92c244ff4b81",
+      "eventTime": "2026-12-08T09:28:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ef96da66-a8d0-507c-adda-2715f2209c2b",
+      "eventTime": "2026-12-08T09:32:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9e3592ff-6e86-5598-98d4-95cdc36e01e2",
+      "eventTime": "2026-12-08T09:36:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "7c632d91-a7ff-5cdd-b2f0-49bca0dc0864",
+      "eventTime": "2026-12-08T10:05:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ServiceSync-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ServiceSync/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ServiceSync",
+            "accountId": "111122223333",
+            "userName": "ServiceSync"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "name": "example-migration-trail"
+      },
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "08c5da38-d570-565a-b6d1-760377bb746b",
+      "eventTime": "2026-12-08T11:05:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "Root",
+        "principalId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "5393a373-8a1d-5960-970c-5d15bc5970e9",
+      "eventTime": "2026-12-08T12:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:StorageAdmin-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/StorageAdmin/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/StorageAdmin",
+            "accountId": "111122223333",
+            "userName": "StorageAdmin"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "bucketName": "example-migration-staging",
+        "x-amz-acl": "public-read"
+      },
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "a12b4020-1b24-57a8-88e8-bfd9f9b06498",
+      "eventTime": "2026-12-08T13:05:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:NetworkAdmin-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/NetworkAdmin/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/NetworkAdmin",
+            "accountId": "111122223333",
+            "userName": "NetworkAdmin"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "groupId": "sg-example000000001",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 22,
+              "toPort": 22,
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9d66a0b6-a402-54e3-8aa0-4ab9475c29df",
+      "eventTime": "2026-12-08T14:05:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {
+        "name": "example-migration-trail"
+      },
+      "responseElements": null,
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Synthetic denied request for testing; no AWS call occurred."
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ec77fe07-0191-5d65-afb0-2aeafff25314",
+      "eventTime": "2026-12-08T15:05:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:DatabaseMigration-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/DatabaseMigration/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/DatabaseMigration",
+            "accountId": "111122223333",
+            "userName": "DatabaseMigration"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "0ae82c25-8312-5206-adc2-dd00557147f9",
+      "eventTime": "2026-12-08T16:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.1",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "76879db9-5b28-5acd-9fee-dd293b4f44ac",
+      "eventTime": "2026-12-08T16:00:50Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.2",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "77f0e745-8432-5d1c-a04b-f93a76150777",
+      "eventTime": "2026-12-08T16:01:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.3",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "11bdbe88-fff2-5b43-a573-1b5a38e1b26d",
+      "eventTime": "2026-12-08T16:02:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.4",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ff720990-a1e3-5340-b850-3fe35d31a655",
+      "eventTime": "2026-12-08T16:03:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.5",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "6e531d79-cfb6-577b-ae60-87bd031abc56",
+      "eventTime": "2026-12-08T16:04:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.6",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "d0182e4c-ad11-58d4-896c-e3e246c3c4f1",
+      "eventTime": "2026-12-08T16:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.7",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "0416010c-444d-5ac5-87ed-094e38116e2b",
+      "eventTime": "2026-12-08T16:05:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.8",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "83c34a83-dbcb-57e7-9f53-a853f0b5d75f",
+      "eventTime": "2026-12-08T16:06:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.9",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "619474c2-a5d0-5634-a751-3241a49a3a55",
+      "eventTime": "2026-12-08T16:07:30Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "2c0914e4-bbcf-55ea-bc17-dfb813d4505b",
+      "eventTime": "2026-12-08T16:08:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "7fcf2008-e6f5-5fcc-81ae-28108f1a627d",
+      "eventTime": "2026-12-08T16:09:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ca7efddd-ba20-5ade-b170-7005eff99a8f",
+      "eventTime": "2026-12-08T16:10:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.1",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "3b825ce0-5297-58f2-944d-6d1ec244fcf7",
+      "eventTime": "2026-12-08T16:10:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.2",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "2a5c147b-9a4c-52b4-8fa3-503001f17bd2",
+      "eventTime": "2026-12-08T16:11:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.3",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "f1e057f8-1265-5fdc-82bf-0f885a98241f",
+      "eventTime": "2026-12-08T16:12:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.4",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9e5671e6-e56e-5b9b-b422-97ac650ff76a",
+      "eventTime": "2026-12-08T16:13:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.5",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "6b5751a6-83ad-5a66-a84f-aad05f917d12",
+      "eventTime": "2026-12-08T16:14:10Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.6",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "707615fd-fcec-53b1-89e3-14b943a75bc8",
+      "eventTime": "2026-12-08T16:15:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.7",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "55b1c267-5b88-53e4-9a6e-cca44ae026d4",
+      "eventTime": "2026-12-08T16:15:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.8",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9d0a5f17-a530-5174-8703-feee1f708845",
+      "eventTime": "2026-12-08T16:16:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.9",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "27aa0eda-8f2d-5597-96a6-2bee5f8ed8da",
+      "eventTime": "2026-12-08T16:17:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "d3a191a6-5280-55bf-b4cb-d0923da2bb92",
+      "eventTime": "2026-12-08T16:18:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "8836ef4e-0aab-5651-8793-c7ddea18856d",
+      "eventTime": "2026-12-08T16:19:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "eae65917-a965-569b-9120-f4438271a9fa",
+      "eventTime": "2026-12-08T16:20:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.1",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "6f52b162-f431-5c6b-94bf-cd790c624f34",
+      "eventTime": "2026-12-08T16:20:50Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.2",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "393b0c55-5bbd-577f-9927-139f87f7990c",
+      "eventTime": "2026-12-08T16:21:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.3",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "64f09ddb-1ea4-597c-8caf-73084cd61e71",
+      "eventTime": "2026-12-08T16:22:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.4",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "a663366f-1c01-54c6-9a75-3ac5db2bb19d",
+      "eventTime": "2026-12-08T16:23:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.5",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "643029b0-38f0-513c-be5b-3b19576655dc",
+      "eventTime": "2026-12-08T16:24:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.6",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "00e36ef7-c9fb-5681-9c12-c9192bd4ad2b",
+      "eventTime": "2026-12-08T16:25:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.7",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "70d93c35-4e16-5e9d-a0d6-574e84dc6a21",
+      "eventTime": "2026-12-08T16:25:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.8",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "3a852d42-8eac-5409-85dc-b279cfa3640c",
+      "eventTime": "2026-12-08T16:26:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.9",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "14647ba7-95e0-5c7a-b803-6cfa35859d0c",
+      "eventTime": "2026-12-08T16:27:30Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "dcdc151f-b00f-5b5c-93f6-716b66740fe1",
+      "eventTime": "2026-12-08T16:28:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "5ff2a287-b262-5d5b-875b-572820dbe08d",
+      "eventTime": "2026-12-08T16:29:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "10e8e202-c5ea-5740-864c-9f0c6f76870f",
+      "eventTime": "2026-12-08T16:30:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.1",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "ceda03c5-f540-54a8-9971-a1f17ac4f864",
+      "eventTime": "2026-12-08T16:30:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.2",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "09ab8372-24d0-5c8c-a874-ad2122f1808c",
+      "eventTime": "2026-12-08T16:31:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.3",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "8d83eb0b-777e-5f42-b40c-ff95953cfa20",
+      "eventTime": "2026-12-08T16:32:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.4",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "51d40bc4-2529-5bd9-8bb1-67a34e8c9f5f",
+      "eventTime": "2026-12-08T16:33:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.5",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "f5ab2faa-19f9-5495-83f3-675fc88534aa",
+      "eventTime": "2026-12-08T16:34:10Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.6",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "43aa7e8f-688e-5517-b7c5-4e27f2ac3eba",
+      "eventTime": "2026-12-08T16:35:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.7",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "a63b3913-5815-56a9-b382-19b1487ad7f0",
+      "eventTime": "2026-12-08T16:35:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.8",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "1288a61d-5e0e-5be3-82e0-75331086747c",
+      "eventTime": "2026-12-08T16:36:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.9",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "df60c17d-4ad8-5d61-b9c7-e787f3b32666",
+      "eventTime": "2026-12-08T16:37:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "41fd04a2-295b-53dd-8b6d-ef07c10a46c4",
+      "eventTime": "2026-12-08T16:38:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9eb45afd-52b4-5c7e-bd0c-cd39a7d1d91d",
+      "eventTime": "2026-12-08T16:39:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "d3ac0364-6a11-57da-af31-9ce7ef6699fc",
+      "eventTime": "2026-12-08T16:40:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.1",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "51f35b74-0519-5910-aacc-e72463114d84",
+      "eventTime": "2026-12-08T16:40:50Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.2",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "4a7d8322-2962-51ba-8deb-0efec12c1764",
+      "eventTime": "2026-12-08T16:41:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.3",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "8c295160-fdd7-5f3d-974d-d48596ed5bfd",
+      "eventTime": "2026-12-08T16:42:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.4",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "6effecd7-abd2-5b07-bdd4-5958143fcb6b",
+      "eventTime": "2026-12-08T16:43:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListObjectsV2",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.5",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "1f95318f-fb9c-535f-965d-6e1ed9845792",
+      "eventTime": "2026-12-08T16:44:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketLocation",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.6",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "77fc6a8c-2188-519e-b2d3-930fa704043d",
+      "eventTime": "2026-12-08T16:45:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.7",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "9b1e17ba-806f-5b6c-b255-b8cbb96e6f24",
+      "eventTime": "2026-12-08T16:45:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "HeadObject",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.8",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "f5067343-e354-54b4-85bb-5d06e797311d",
+      "eventTime": "2026-12-08T16:46:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.9",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "5ff16f94-357f-5009-b9a1-6da7735de9e8",
+      "eventTime": "2026-12-08T16:47:30Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVolumes",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "198.51.100.10",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "b847b1f6-167f-5fee-8bc2-8a0e21681c73",
+      "eventTime": "2026-12-08T16:48:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSnapshots",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "198.51.100.11",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventID": "161e98ae-a592-50ce-9ce5-3a4c1b92b7a3",
+      "eventTime": "2026-12-08T16:49:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "ap-southeast-1",
+      "sourceIPAddress": "198.51.100.12",
+      "userAgent": "cloudmigrate-guard/synthetic-fixture",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "EXAMPLEROLE:ReportWorker-demo-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ReportWorker/demo-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+          "attributes": {
+            "mfaAuthenticated": "true"
+          },
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "EXAMPLEROLE",
+            "arn": "arn:aws:iam::111122223333:role/ReportWorker",
+            "accountId": "111122223333",
+            "userName": "ReportWorker"
+          }
+        }
+      },
+      "recipientAccountId": "111122223333",
+      "requestParameters": {},
+      "responseElements": null,
+      "readOnly": true,
+      "eventType": "AwsApiCall"
+    }
+  ]
+}

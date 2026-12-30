@@ -1,0 +1,547 @@
+# Reviewed metadata only; no executable expressions or automatic remediation.
+schema_version: 1
+reviewed_on: '2026-12-29'
+technique_catalogue:
+  T1685:
+    name: Disable or Modify Tools
+    url: https://attack.mitre.org/techniques/T1685/
+  T1685.002:
+    name: Disable or Modify Cloud Log
+    url: https://attack.mitre.org/techniques/T1685/002/
+  T1098.001:
+    name: Additional Cloud Credentials
+    url: https://attack.mitre.org/techniques/T1098/001/
+  T1098.003:
+    name: Additional Cloud Roles
+    url: https://attack.mitre.org/techniques/T1098/003/
+  T1078.004:
+    name: Cloud Accounts
+    url: https://attack.mitre.org/techniques/T1078/004/
+  T1537:
+    name: Transfer Data to Cloud Account
+    url: https://attack.mitre.org/techniques/T1537/
+  T1651:
+    name: Cloud Administration Command
+    url: https://attack.mitre.org/techniques/T1651/
+  T1110.001:
+    name: Password Guessing
+    url: https://attack.mitre.org/techniques/T1110/001/
+rules:
+- id: CMG-001
+  title: Trail logging stopped
+  severity: critical
+  sources:
+  - cloudtrail.amazonaws.com
+  events:
+  - StopLogging
+  description: Matches a recorded StopLogging call with a named trail and no API error.
+  recommendation: Confirm the change owner and inspect trail status and other audit coverage. Restore
+    required logging through your approved process.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+- id: CMG-002
+  title: CloudTrail trail deleted
+  severity: critical
+  sources:
+  - cloudtrail.amazonaws.com
+  events:
+  - DeleteTrail
+  description: Matches a recorded DeleteTrail call with a named trail and no API error.
+  recommendation: Review who requested the deletion and whether a replacement trail exists. Preserve delivered
+    logs and restore required collection.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DeleteTrail.html
+- id: CMG-003
+  title: Trail coverage or validation explicitly disabled
+  severity: high
+  sources:
+  - cloudtrail.amazonaws.com
+  events:
+  - UpdateTrail
+  description: Requires an explicit false value for multi-region logging, global-service events or log-file
+    validation.
+  recommendation: Compare the request with the approved trail configuration and verify collection and
+    validation settings in the affected account.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_UpdateTrail.html
+- id: CMG-004
+  title: AWS Config recorder stopped
+  severity: high
+  sources:
+  - config.amazonaws.com
+  events:
+  - StopConfigurationRecorder
+  description: Requires a named configuration recorder in a successful stop request.
+  recommendation: Verify that stopping the recorder was planned and that required resource-change recording
+    remains available.
+  techniques:
+  - T1685
+  references:
+  - https://docs.aws.amazon.com/config/latest/APIReference/API_StopConfigurationRecorder.html
+- id: CMG-005
+  title: AWS Config recorder deleted
+  severity: high
+  sources:
+  - config.amazonaws.com
+  events:
+  - DeleteConfigurationRecorder
+  description: Requires a named configuration recorder in a successful delete request.
+  recommendation: Review the deletion and check for a replacement recorder before relying on AWS Config
+    history for this region.
+  techniques:
+  - T1685
+  references:
+  - https://docs.aws.amazon.com/config/latest/APIReference/API_DeleteConfigurationRecorder.html
+- id: CMG-006
+  title: GuardDuty detector disabled or deleted
+  severity: critical
+  sources:
+  - guardduty.amazonaws.com
+  events:
+  - UpdateDetector
+  - DeleteDetector
+  description: Requires a detector ID and either deletion or enable=false. Other detector edits are not
+    matched.
+  recommendation: Confirm the approved change and check current regional GuardDuty detector status and
+    monitoring coverage.
+  techniques:
+  - T1685
+  references:
+  - https://docs.aws.amazon.com/guardduty/latest/APIReference/API_UpdateDetector.html
+  - https://docs.aws.amazon.com/guardduty/latest/APIReference/API_DeleteDetector.html
+- id: CMG-007
+  title: Security Hub disabled
+  severity: high
+  sources:
+  - securityhub.amazonaws.com
+  events:
+  - DisableSecurityHub
+  description: Matches the successful DisableSecurityHub operation, which has no required request fields.
+  recommendation: Review the change record and Security Hub state in this account and region, including
+    findings retained elsewhere.
+  techniques:
+  - T1685
+  references:
+  - https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DisableSecurityHub.html
+- id: CMG-008
+  title: Root identity activity
+  severity: high
+  sources:
+  - '*'
+  events:
+  - '*'
+  description: Requires identity_type Root and an AWS API record without an error. ConsoleLogin must explicitly
+    report Success.
+  recommendation: Confirm whether the task required the root identity and review its authentication and
+    session history. Prefer scoped administrative roles for routine work.
+  techniques:
+  - T1078.004
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+- id: CMG-009
+  title: Direct console login explicitly without MFA
+  severity: high
+  sources:
+  - signin.amazonaws.com
+  events:
+  - ConsoleLogin
+  description: Requires ConsoleLogin Success, IAMUser or Root identity type, and the explicit additionalEventData
+    MFAUsed value No or boolean false accepted by the normalized loader.
+  recommendation: Confirm that the sign-in was authorized and review MFA enforcement for that direct IAM
+    or root login.
+  techniques:
+  - T1078.004
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+- id: CMG-010
+  title: IAM access key created
+  severity: medium
+  sources:
+  - iam.amazonaws.com
+  events:
+  - CreateAccessKey
+  description: Requires an explicit target user or an IAM-user caller when the API omits the optional
+    target user.
+  recommendation: Verify the credential owner and approved use, review least privilege and rotation requirements,
+    and revoke any unapproved key through the established process.
+  techniques:
+  - T1098.001
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html
+- id: CMG-011
+  title: IAM console credential profile changed
+  severity: high
+  sources:
+  - iam.amazonaws.com
+  events:
+  - CreateLoginProfile
+  - UpdateLoginProfile
+  description: Requires the target IAM user. Password contents are neither inspected nor included in findings.
+  recommendation: Confirm the user and change owner, review the intended console access and ensure the
+    account has appropriate MFA controls.
+  techniques:
+  - T1098.001
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateLoginProfile.html
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateLoginProfile.html
+- id: CMG-012
+  title: IAM MFA device deactivated or deleted
+  severity: high
+  sources:
+  - iam.amazonaws.com
+  events:
+  - DeactivateMFADevice
+  - DeleteVirtualMFADevice
+  description: Requires a device serial number, and a target user for DeactivateMFADevice. This does not
+    establish that all MFA protection was removed.
+  recommendation: Check whether the device was replaced or intentionally retired and verify that the affected
+    identity retains the required authentication controls.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteVirtualMFADevice.html
+- id: CMG-013
+  title: AdministratorAccess managed policy attached
+  severity: critical
+  sources:
+  - iam.amazonaws.com
+  events:
+  - AttachUserPolicy
+  - AttachRolePolicy
+  - AttachGroupPolicy
+  description: Matches the exact AWS-managed AdministratorAccess ARN and a target user, role or group.
+  recommendation: Review the attachment, intended privileges, boundaries and organization policies. Remove
+    unapproved administrative access through normal change control.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachUserPolicy.html
+- id: CMG-014
+  title: Unconditional wildcard allow in inline policy
+  severity: critical
+  sources:
+  - iam.amazonaws.com
+  events:
+  - PutUserPolicy
+  - PutRolePolicy
+  - PutGroupPolicy
+  description: Requires a target, policy name, and an unconditional Allow statement containing both Action=*
+    and Resource=*. Effective access is not calculated.
+  recommendation: Review the inline policy diff, explicit denies and boundaries. Replace unnecessary wildcard
+    permissions with the access required for the task.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html
+- id: CMG-015
+  title: Managed IAM policy default version changed
+  severity: high
+  sources:
+  - iam.amazonaws.com
+  events:
+  - CreatePolicyVersion
+  - SetDefaultPolicyVersion
+  description: Requires a policy ARN and either CreatePolicyVersion with setAsDefault=true or SetDefaultPolicyVersion
+    with a version ID.
+  recommendation: Compare the new default policy with the previous version and confirm its approved users,
+    roles and permissions.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicyVersion.html
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_SetDefaultPolicyVersion.html
+- id: CMG-016
+  title: Role trust includes a public or untrusted account principal
+  severity: high
+  sources:
+  - iam.amazonaws.com
+  events:
+  - UpdateAssumeRolePolicy
+  description: Matches unconditional wildcard AWS principals, or explicit external AWS accounts not listed
+    as trusted. Conditions on external trust are not evaluated.
+  recommendation: Review the trust policy and intended partner account. Check conditions and external
+    IDs in context before changing a legitimate integration.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html
+- id: CMG-017
+  title: IAM permissions boundary removed
+  severity: high
+  sources:
+  - iam.amazonaws.com
+  events:
+  - DeleteUserPermissionsBoundary
+  - DeleteRolePermissionsBoundary
+  description: Requires the named user or role in the successful boundary-deletion operation.
+  recommendation: Review the resulting effective permissions with the attached policies and organization
+    controls, and reinstate the approved boundary if needed.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePermissionsBoundary.html
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPermissionsBoundary.html
+- id: CMG-018
+  title: Password policy requests reduced requirements
+  severity: medium
+  sources:
+  - iam.amazonaws.com
+  events:
+  - UpdateAccountPasswordPolicy
+  description: Requires explicit false complexity requirements or minimumPasswordLength from 6 through
+    11. Twelve characters is a project review threshold.
+  recommendation: Compare the requested settings with the organization password policy and its federation
+    and MFA controls. Missing parameters are not inferred.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html
+- id: CMG-019
+  title: Bucket ACL includes a broad public-group grant
+  severity: high
+  sources:
+  - s3.amazonaws.com
+  events:
+  - PutBucketAcl
+  description: Matches public canned ACLs or explicit AllUsers/AuthenticatedUsers group grants. Object
+    Ownership and Block Public Access are not evaluated.
+  recommendation: Confirm the bucket purpose and review ACLs, Object Ownership and effective Block Public
+    Access before deciding whether access is unintended.
+  techniques:
+  - T1537
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAcl.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-understanding-s3-entries.html
+- id: CMG-020
+  title: Public-principal allow in bucket policy
+  severity: high
+  sources:
+  - s3.amazonaws.com
+  events:
+  - PutBucketPolicy
+  description: Requires a bucket and an unconditional Allow with a public AWS principal, S3 action and
+    nonempty resource. It does not assert effective exposure.
+  recommendation: Review the policy statement together with explicit denies and account, bucket and organization
+    restrictions. Confirm whether public access is intended.
+  techniques:
+  - T1537
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+- id: CMG-021
+  title: S3 public access block protections removed or disabled
+  severity: high
+  sources:
+  - s3.amazonaws.com
+  events:
+  - PutBucketPublicAccessBlock
+  - DeleteBucketPublicAccessBlock
+  - PutAccountPublicAccessBlock
+  - DeleteAccountPublicAccessBlock
+  description: Uses CloudTrail event names, not the different public API names. Requires deletion or an
+    explicitly false public-access-block field.
+  recommendation: Compare the account and bucket settings with the approved baseline and evaluate the
+    combined effective controls. A disabled flag alone does not prove exposure.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/API/API_PublicAccessBlockConfiguration.html
+- id: CMG-022
+  title: World-wide ingress includes administrative ports
+  severity: high
+  sources:
+  - ec2.amazonaws.com
+  events:
+  - AuthorizeSecurityGroupIngress
+  description: Requires a named security group, a world IPv4 or IPv6 CIDR, and TCP 22/3389, UDP 3389,
+    or all protocols. It does not infer reachability.
+  recommendation: Review the requested access, public addresses, routes and other network controls. Restrict
+    administrative ingress to approved sources where appropriate.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AuthorizeSecurityGroupIngress.html
+- id: CMG-023
+  title: EBS snapshot permissions shared broadly or externally
+  severity: critical
+  sources:
+  - ec2.amazonaws.com
+  events:
+  - ModifySnapshotAttribute
+  description: Checks create-volume permission additions only. Public sharing always matches; same-account
+    and explicitly trusted account shares are excluded.
+  recommendation: Confirm the snapshot owner and intended recipients, inspect current permissions, and
+    investigate unexpected sharing and subsequent copies.
+  techniques:
+  - T1537
+  references:
+  - https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySnapshotAttribute.html
+- id: CMG-024
+  title: RDS snapshot restore permissions shared broadly or externally
+  severity: critical
+  sources:
+  - rds.amazonaws.com
+  events:
+  - ModifyDBSnapshotAttribute
+  - ModifyDBClusterSnapshotAttribute
+  description: Requires attributeName=restore and valuesToAdd containing all or an untrusted external
+    account. Removals are not treated as sharing.
+  recommendation: Review snapshot restore permissions and the approved destination account. Check for
+    subsequent copy or restore operations when sharing is unexpected.
+  techniques:
+  - T1537
+  references:
+  - https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBSnapshotAttribute.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterSnapshotAttribute.html
+- id: CMG-025
+  title: KMS key disabled
+  severity: critical
+  sources:
+  - kms.amazonaws.com
+  events:
+  - DisableKey
+  description: Requires the key identifier in a recorded DisableKey call without an API error.
+  recommendation: Review the key state, change owner and dependent services. Restore the approved key
+    configuration through your key-management procedure.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/kms/latest/APIReference/API_DisableKey.html
+- id: CMG-026
+  title: KMS key deletion scheduled
+  severity: critical
+  sources:
+  - kms.amazonaws.com
+  events:
+  - ScheduleKeyDeletion
+  description: Requires a key identifier and a valid optional pending window. A schedule is not completed
+    deletion.
+  recommendation: Review the key deletion schedule, waiting period and dependent data. If unauthorized,
+    use your established key-recovery and change-control process.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html
+- id: CMG-027
+  title: CloudWatch log group deleted
+  severity: high
+  sources:
+  - logs.amazonaws.com
+  events:
+  - DeleteLogGroup
+  description: Requires the named log group in a successful delete operation.
+  recommendation: Confirm the deletion, preserve any independently exported logs and restore required
+    collection with an approved retention policy.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteLogGroup.html
+- id: CMG-028
+  title: VPC flow logs deleted
+  severity: high
+  sources:
+  - ec2.amazonaws.com
+  events:
+  - DeleteFlowLogs
+  description: Requires requested flow-log IDs and excludes IDs explicitly reported unsuccessful in the
+    API response.
+  recommendation: Review the affected flow-log collectors and confirm that required traffic visibility
+    is still available in the relevant networks.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteFlowLogs.html
+- id: CMG-029
+  title: CloudWatch retention set below seven days
+  severity: medium
+  sources:
+  - logs.amazonaws.com
+  events:
+  - PutRetentionPolicy
+  description: Requires an explicit supported retention period of 1, 3 or 5 days. Seven days is this project's
+    review threshold.
+  recommendation: Compare the retention change with the organization policy and any independent archives;
+    the previous retention is not known from this event.
+  techniques:
+  - T1685.002
+  references:
+  - https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutRetentionPolicy.html
+- id: CMG-030
+  title: Managed remote-script command submitted
+  severity: high
+  sources:
+  - ssm.amazonaws.com
+  events:
+  - SendCommand
+  description: Requires an AWS managed shell, PowerShell or remote-script document and targets. It reports
+    submission, not successful execution, and excludes command contents.
+  recommendation: Review the command owner, target nodes and execution status using your authorized management
+    workflow. Confirm that the remote operation was expected.
+  techniques:
+  - T1651
+  references:
+  - https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_SendCommand.html
+- id: CMG-031
+  title: CloudFormation stack operation acknowledges IAM changes
+  severity: medium
+  sources:
+  - cloudformation.amazonaws.com
+  events:
+  - CreateStack
+  - UpdateStack
+  description: Requires a stack name and CAPABILITY_IAM or CAPABILITY_NAMED_IAM. Stack completion and
+    resulting permissions are not inferred.
+  recommendation: Review the approved template, change set, stack events and IAM resources before accepting
+    the resulting access changes.
+  techniques:
+  - T1098.003
+  references:
+  - https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStack.html
+  - https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStack.html
+- id: CMG-032
+  title: Repeated failed console logins
+  severity: medium
+  sources:
+  - signin.amazonaws.com
+  events:
+  - ConsoleLogin
+  description: Counts explicit ConsoleLogin Failure records per resource account, identity and source
+    within the configured inclusive time window. Authentication error records may contribute.
+  recommendation: Check with the account owner, examine authentication context and distinguish mistakes
+    from unauthorized guessing before containment.
+  techniques:
+  - T1110.001
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+- id: CMG-033
+  title: Write activity outside configured expected regions
+  severity: medium
+  sources:
+  - '*'
+  events:
+  - '*'
+  description: Requires nonempty expected_regions, an explicitly non-read-only successful event and a
+    region outside that list. Common global service sources are excluded.
+  recommendation: Confirm the intended migration regions and review the affected service and resources.
+    Update expected regions only after validating the business need.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+- id: CMG-034
+  title: Successful API activity exceeds configured window threshold
+  severity: medium
+  sources:
+  - '*'
+  events:
+  - '*'
+  description: Counts non-sign-in API records without errors per account and identity. Emits at a threshold
+    crossing, with no claim of learned attack probability.
+  recommendation: Review the command, role and migration schedule that explain the volume. Investigate
+    unexpected activity and tune the threshold using authorized representative logs.
+  techniques: []
+  references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html

@@ -1,0 +1,21 @@
+# Offline review defaults. Account identifiers must be quoted strings.
+trusted_account_ids: []
+expected_regions: []
+
+# Low/medium findings receive half points only for an exact listed role ARN
+# AND a finding timestamp inside the inclusive window. High/critical findings
+# always retain full points. Account trust alone never reduces scoring.
+migration_role_arns: []
+migration_start: null
+migration_end: null
+
+failed_login_threshold: 5
+failed_login_window_minutes: 15
+api_burst_threshold: 100
+api_burst_window_minutes: 10
+
+# A small historical baseline should be treated cautiously. This is a review
+# heuristic, not a calibrated probability of attack or a production guarantee.
+anomaly_contamination: 0.05
+anomaly_min_baseline_windows: 30
+anomaly_random_state: 42

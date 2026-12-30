@@ -1,12 +1,19 @@
-# Send only what the image needs.
+# Only application inputs enter the container build context.
 *
 !pyproject.toml
 !README.md
 !LICENSE
 !requirements.txt
-!src
-!app
-!.streamlit
-!data/sample
-**/__pycache__
+!src/
+!src/**
+!app/
+!app/**
+!.streamlit/
+!.streamlit/config.toml
+!data/
+!data/sample/
+!data/sample/**
+**/__pycache__/
+**/*.pyc
 .streamlit/secrets.toml
+

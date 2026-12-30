@@ -1,0 +1,18 @@
+trusted_account_ids:
+- '999900001111'
+migration_role_arns:
+- arn:aws:iam::111122223333:role/DatabaseMigration
+expected_regions:
+- us-east-1
+- us-west-2
+- eu-west-1
+- ap-southeast-1
+migration_start: '2026-12-08T08:00:00Z'
+migration_end: '2026-12-08T18:00:00Z'
+failed_login_threshold: 5
+failed_login_window_minutes: 15
+api_burst_threshold: 100
+api_burst_window_minutes: 10
+anomaly_contamination: 0.05
+anomaly_min_baseline_windows: 30
+anomaly_random_state: 42

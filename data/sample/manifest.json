@@ -1,0 +1,8 @@
+{
+  "fixture_version": "cloudmigrate-guard-synthetic-v1",
+  "synthetic_only": true,
+  "history_records": 600,
+  "current_records": 76,
+  "labeled_scenarios": 8,
+  "origin": "Locally fabricated examples. No AWS calls or external downloads."
+}

@@ -1,17 +1,17 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
 name = "cloudmigrate-guard"
-version = "1.0.0"
-description = "Finds risky activity in AWS CloudTrail logs during a move to the cloud, scores it, and explains why."
+version = "1.1.0"
+description = "Offline AWS CloudTrail triage with explainable rules, migration context and behavioral anomalies."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Muhammad Ibrar" }]
+authors = [{name = "Muhammad Ibrar"}]
 requires-python = ">=3.12"
-keywords = ["aws", "cloudtrail", "cloud-security", "threat-detection", "mitre-attack"]
+keywords = ["aws", "cloudtrail", "cloud-security", "incident-response", "migration"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -21,44 +21,35 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Security",
 ]
-dependencies = [
-    "numpy>=2.2",
-    "pandas>=2.3",
-    "pyyaml>=6.0.2",
-    "scikit-learn>=1.7",
-]
+dependencies = ["PyYAML>=6.0.3,<7"]
 
 [project.optional-dependencies]
-app = ["altair>=5.5", "streamlit>=1.50"]
-dev = ["pytest>=8.4", "pytest-cov>=6.2", "ruff>=0.14"]
+model = ["scikit-learn>=1.8,<2"]
+app = ["streamlit>=1.69,<2", "pandas>=2.2,<4"]
+dev = ["pytest>=8.4,<10", "pytest-cov>=6.2,<8", "ruff>=0.14,<1", "build>=1.3,<2"]
 
 [project.scripts]
 cloudmigrate-guard = "cloudmigrate_guard.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/RanaAbrar521/cloudmigrate-guard"
+Issues = "https://github.com/RanaAbrar521/cloudmigrate-guard/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cloudmigrate_guard"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "README.md", "LICENSE", "CHANGELOG.md"]
+include = ["src", "app", "scripts", "data/sample", "docs", "tests", ".streamlit", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "requirements*.txt", "Dockerfile"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["src", "tests", "app", "scripts"]
 
 [tool.ruff.lint]
-select = ["ANN", "B", "D", "E", "F", "I", "N", "PL", "PTH", "RUF", "S", "SIM", "UP", "W"]
-ignore = ["D203", "D213", "D401", "PLR0913"]
+select = ["E4", "E7", "E9", "F", "I"]
 
-[tool.ruff.lint.per-file-ignores]
-# This script holds long Markdown text.
-"scripts/evaluate.py" = ["E501"]
-"tests/*" = ["D", "PLR2004", "S101", "S603"]
-# The demo data only has to look varied, so the simple random generator is fine there.
-"src/cloudmigrate_guard/synthetic.py" = ["PLR2004", "S311"]
+[tool.ruff.lint.isort]
+known-first-party = ["cloudmigrate_guard"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -66,3 +57,4 @@ addopts = "--cov=cloudmigrate_guard --cov-report=term-missing --cov-fail-under=8
 
 [tool.coverage.run]
 branch = true
+
